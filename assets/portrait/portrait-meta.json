@@ -1,21 +1,21 @@
 {
-  "engine": "lamiakajal-rainbow-ink-ascii-v3",
-  "grid_cols": 116,
-  "grid_rows": 76,
+  "engine": "lamiakajal-rainbow-ink-ascii-v4-hd-face",
+  "grid_cols": 156,
+  "grid_rows": 100,
   "output_size": [
     960,
     960
   ],
-  "non_empty_glyphs": 5177,
+  "non_empty_glyphs": 9116,
   "color_distribution_pct": {
-    "cyan": 12.0,
-    "blue": 2.43,
-    "violet": 9.85,
-    "magenta": 42.09,
-    "emerald": 5.81,
-    "amber": 27.82
+    "cyan": 11.96,
+    "blue": 2.38,
+    "violet": 9.62,
+    "magenta": 42.31,
+    "emerald": 5.85,
+    "amber": 27.89
   },
-  "mean_rgb_diff_vs_original": 147.72,
+  "mean_rgb_diff_vs_original": 147.93,
   "original_size": [
     800,
     800

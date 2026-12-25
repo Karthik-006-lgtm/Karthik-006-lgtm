@@ -137,7 +137,7 @@ def generate_hero_banner(hero_lines: list[str]) -> None:
     """Generate 1000x773 lamiakajal-style hero with live rainbow-ASCII portrait + neofetch + ASCII name + typewriter."""
     w, h = 1000, 773
     portrait_texts = ascii_lines_to_svg_texts(
-        hero_lines, start_x=34.0, start_y=34.0, font_size=6.2, line_step=6.8, char_w=4.35, grad_id="g1"
+        hero_lines, start_x=30.0, start_y=28.0, font_size=4.65, line_step=5.2, char_w=3.32, grad_id="g1"
     )
 
     name_ascii = [
@@ -250,11 +250,11 @@ def generate_hero_banner(hero_lines: list[str]) -> None:
 def generate_portrait_showcase(showcase_lines: list[str]) -> None:
     """Generate 1000x540 full-width centered animated rainbow-ASCII portrait showcase (like lamiakajal's picture-v6.svg)."""
     w, h = 1000, 540
-    cols = len(showcase_lines[0]) if showcase_lines else 116
-    char_w = 4.35
+    cols = len(showcase_lines[0]) if showcase_lines else 156
+    char_w = 3.35
     start_x = (w - cols * char_w) / 2.0
     portrait_texts = ascii_lines_to_svg_texts(
-        showcase_lines, start_x=start_x, start_y=28.0, font_size=6.1, line_step=6.5, char_w=char_w, grad_id="g2"
+        showcase_lines, start_x=start_x, start_y=24.0, font_size=4.65, line_step=5.0, char_w=char_w, grad_id="g2"
     )
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Karthikeyan V — Animated Rainbow-Neon ASCII Portrait">
   <title>Karthikeyan V — Animated Rainbow-Neon ASCII Portrait</title>

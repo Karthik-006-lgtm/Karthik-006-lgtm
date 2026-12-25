@@ -136,19 +136,17 @@ def build_foreground_mask(rgb_grid: Image.Image) -> list[list[bool]]:
 
 def generate_ascii_matrix(cropped: Image.Image, cols: int, rows: int) -> list[str]:
     """
-    Generate an inverted ink-sketch ASCII matrix using ONLY ' .:-=+*#%@'
-    (exact same crisp visual technique as lamiakajal/lamiakajal!).
-    Dark hair, glasses frames, eyes, eyebrows, moustache & collar folds -> @%#*
-    Midtone face shading & shirt -> +=-:
-    Brightest skin highlights -> . (clean readable face contours!)
-    Background sky/ocean -> space ' '
+    High-clarity inverted ink-sketch ASCII matrix using ONLY ' .:-=+*#%@'
+    with face-region local contrast & UnsharpMask so eyes, glasses, eyebrows,
+    nose, moustache, and lips are razor-sharp and instantly recognizable.
     """
-    enhanced = ImageEnhance.Contrast(cropped).enhance(1.22)
-    enhanced = ImageEnhance.Sharpness(enhanced).enhance(1.35)
+    # Strong UnsharpMask before downsampling preserves fine facial details (glasses, pupils, moustache)
+    sharp = cropped.filter(ImageFilter.UnsharpMask(radius=2.5, percent=220, threshold=2))
+    enhanced = ImageEnhance.Contrast(sharp).enhance(1.28)
 
     rgb_grid = enhanced.resize((cols, rows), Image.Resampling.BILINEAR).convert("RGB")
     gray_hi = enhanced.convert("L")
-    edges_hi = ImageEnhance.Contrast(gray_hi.filter(ImageFilter.FIND_EDGES)).enhance(1.5)
+    edges_hi = ImageEnhance.Contrast(gray_hi.filter(ImageFilter.FIND_EDGES)).enhance(1.85)
 
     gray_grid = gray_hi.resize((cols, rows), Image.Resampling.BILINEAR)
     edge_grid = edges_hi.resize((cols, rows), Image.Resampling.BILINEAR)
@@ -157,7 +155,18 @@ def generate_ascii_matrix(cropped: Image.Image, cols: int, rows: int) -> list[st
     gray_px = gray_grid.load()
     edge_px = edge_grid.load()
 
-    # Percentile bounds on subject pixels ONLY
+    # Separate percentile bounds for FACE region vs. overall subject so black suit/white shirt
+    # never compress the tonal range of eyes, glasses, nose, moustache & lips!
+    face_lums = sorted(
+        gray_px[x, y] / 255.0
+        for y in range(int(rows * 0.20), int(rows * 0.72))
+        for x in range(int(cols * 0.24), int(cols * 0.76))
+        if fg_mask[y][x]
+    )
+    f_lo = face_lums[int(len(face_lums) * 0.04)] if face_lums else 0.12
+    f_hi = face_lums[int(len(face_lums) * 0.94)] if face_lums else 0.85
+    f_span = max(0.22, f_hi - f_lo)
+
     subj_lums = sorted(
         gray_px[x, y] / 255.0
         for y in range(rows)
@@ -172,20 +181,30 @@ def generate_ascii_matrix(cropped: Image.Image, cols: int, rows: int) -> list[st
     lines: list[str] = []
 
     for y in range(rows):
+        ny = y / float(max(1, rows - 1))
         row_chars: list[str] = []
         for x in range(cols):
             if not fg_mask[y][x]:
                 row_chars.append(" ")
                 continue
+            nx = x / float(max(1, cols - 1))
             raw_lum = gray_px[x, y] / 255.0
-            norm_lum = max(0.0, min(1.0, (raw_lum - lo) / span))
             edge = edge_px[x, y] / 255.0
 
-            # Inverted ink-sketch density: dark features (hair, glasses, eyes, moustache) = dense @%#*
-            # Bright skin = light . : - = so the face reads with crystal-clear photographic likeness!
-            ink = (1.0 - norm_lum) ** 0.92
-            ink = min(1.0, ink * 0.92 + edge * 0.22)
-            # Keep every subject pixel at least '.' (index 1) so the silhouette stays continuous
+            # Smooth blend weight for facial region (eyes, glasses, nose, moustache, mouth)
+            fx = max(0.0, 1.0 - abs(nx - 0.50) / 0.28)
+            fy = max(0.0, 1.0 - abs(ny - 0.45) / 0.27)
+            face_w = min(1.0, (fx * fy) * 2.2)
+
+            global_norm = max(0.0, min(1.0, (raw_lum - lo) / span))
+            face_norm = max(0.0, min(1.0, (raw_lum - f_lo) / f_span))
+            # S-curve contrast boost inside face so glasses/eyes/moustache pop as @%#* while cheeks sculpt smoothly
+            face_s = face_norm * face_norm * (3.0 - 2.0 * face_norm)
+            norm_lum = global_norm * (1.0 - face_w) + face_s * face_w
+
+            ink = (1.0 - norm_lum) ** (0.88 if face_w > 0.3 else 0.96)
+            ink = min(1.0, ink * 0.90 + edge * (0.42 if face_w > 0.3 else 0.22))
+
             idx = max(1, min(ramp_len - 1, int(ink * (ramp_len - 1))))
             row_chars.append(ASCII_RAMP[idx])
         lines.append("".join(row_chars))
@@ -194,16 +213,16 @@ def generate_ascii_matrix(cropped: Image.Image, cols: int, rows: int) -> list[st
 
 
 def render_raster_rainbow_ascii(lines: list[str]) -> tuple[Image.Image, dict]:
-    """Render the clean rainbow-neon ASCII matrix into a razor-sharp 960x960 PNG."""
+    """Render the high-resolution rainbow-neon ASCII matrix into a razor-sharp 960x960 PNG."""
     rows = len(lines)
     cols = len(lines[0]) if rows else 0
-    cell_w, cell_h = 8, 12
+    cell_w, cell_h = 6, 9
     canvas_w = 960
     canvas_h = 960
 
     glyph_layer = Image.new("RGB", (canvas_w, canvas_h), COL_BG)
     draw = ImageDraw.Draw(glyph_layer)
-    font = load_mono_font(size=12)
+    font = load_mono_font(size=9)
 
     off_x = (canvas_w - cols * cell_w) // 2
     off_y = (canvas_h - rows * cell_h) // 2
@@ -219,23 +238,22 @@ def render_raster_rainbow_ascii(lines: list[str]) -> tuple[Image.Image, dict]:
                 continue
             nx = c_idx / float(max(1, cols - 1))
             x = off_x + c_idx * cell_w
-            # Smooth diagonal rainbow gradient across the entire portrait (exact lamiakajal flow!)
             phase = 0.62 * nx + 0.52 * ny
             color = sample_rainbow(phase)
             draw.text((x, y), ch, fill=color, font=font)
             non_empty += 1
             color_buckets[classify_neon_bucket(*color)] += 1
 
-    # Subtle phosphor glow behind sharp vector-like characters (zero blur on glyphs!)
-    bloom = glyph_layer.filter(ImageFilter.GaussianBlur(radius=1.6))
-    bloom = ImageEnhance.Brightness(bloom).enhance(0.35)
+    # Very light phosphor bloom so dense 156x100 facial characters stay ultra-crisp!
+    bloom = glyph_layer.filter(ImageFilter.GaussianBlur(radius=1.1))
+    bloom = ImageEnhance.Brightness(bloom).enhance(0.28)
     composed = ImageChops.add(glyph_layer, bloom).convert("RGBA")
 
     # Fine subtle CRT scanlines (every 3px)
     crt = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
     cdraw = ImageDraw.Draw(crt)
     for y in range(0, canvas_h, 3):
-        cdraw.line([(0, y), (canvas_w, y)], fill=(6, 9, 18, 42), width=1)
+        cdraw.line([(0, y), (canvas_w, y)], fill=(6, 9, 18, 34), width=1)
     composed = Image.alpha_composite(composed, crt)
 
     # Clean neon bezel & stepped pixel corners
@@ -255,7 +273,7 @@ def render_raster_rainbow_ascii(lines: list[str]) -> tuple[Image.Image, dict]:
     final_img = composed.convert("RGB")
     total_c = max(1, non_empty)
     meta = {
-        "engine": "lamiakajal-rainbow-ink-ascii-v3",
+        "engine": "lamiakajal-rainbow-ink-ascii-v4-hd-face",
         "grid_cols": cols,
         "grid_rows": rows,
         "output_size": [canvas_w, canvas_h],
@@ -276,11 +294,9 @@ def main() -> None:
     original_out = PORTRAIT_DIR / "karthik-original.jpg"
     cropped.save(original_out, format="JPEG", quality=93, optimize=True)
 
-    # Generate high-clarity clean ASCII matrices:
-    # 1. For 960x960 raster PNG + standalone SVG showcase (116 cols x 76 rows)
-    # 2. For Hero left-column portrait (112 cols x 72 rows)
-    showcase_lines = generate_ascii_matrix(cropped, cols=116, rows=76)
-    hero_lines = generate_ascii_matrix(cropped, cols=112, rows=72)
+    # High-resolution ASCII matrices for ultra-clear facial recognizability:
+    showcase_lines = generate_ascii_matrix(cropped, cols=156, rows=100)
+    hero_lines = generate_ascii_matrix(cropped, cols=148, rows=96)
 
     (PORTRAIT_DIR / "karthik-ascii-lines.json").write_text(
         json.dumps({"hero": hero_lines, "showcase": showcase_lines}, indent=2) + "\n",
