@@ -1,0 +1,23 @@
+{
+  "engine": "multi-colour-pixel-ascii-v2",
+  "grid_cols": 120,
+  "grid_rows": 96,
+  "output_size": [
+    960,
+    960
+  ],
+  "non_empty_glyphs": 5086,
+  "color_distribution_pct": {
+    "cyan": 16.14,
+    "blue": 34.72,
+    "violet": 17.07,
+    "magenta": 22.04,
+    "emerald": 9.99,
+    "amber": 0.04
+  },
+  "mean_rgb_diff_vs_original": 138.48,
+  "original_size": [
+    800,
+    800
+  ]
+}

@@ -53,17 +53,29 @@ function setupInteractiveControls() {
   const img = document.getElementById("portraitImg");
   const btnPixel = document.getElementById("btnPixel");
   const btnOriginal = document.getElementById("btnOriginal");
+  const caption = document.querySelector(".portrait-caption");
+
+  btnPixel.setAttribute("aria-pressed", "true");
+  btnOriginal.setAttribute("aria-pressed", "false");
 
   btnPixel.addEventListener("click", () => {
     img.src = img.dataset.pixel;
+    img.alt = "Karthikeyan V — Multi-Colour Pixel-ASCII Terminal Portrait";
     btnPixel.classList.add("active");
     btnOriginal.classList.remove("active");
+    btnPixel.setAttribute("aria-pressed", "true");
+    btnOriginal.setAttribute("aria-pressed", "false");
+    if (caption) caption.textContent = "Multi-Colour Pixel-ASCII Terminal Portrait · Authentic photo source";
   });
 
   btnOriginal.addEventListener("click", () => {
     img.src = img.dataset.original;
+    img.alt = "Karthikeyan V — HD Original Photograph";
     btnOriginal.classList.add("active");
     btnPixel.classList.remove("active");
+    btnOriginal.setAttribute("aria-pressed", "true");
+    btnPixel.setAttribute("aria-pressed", "false");
+    if (caption) caption.textContent = "HD Original Photograph · Authentic unedited portrait";
   });
 }
 

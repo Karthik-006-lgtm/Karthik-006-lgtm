@@ -70,10 +70,45 @@ def check_readme() -> None:
 
 
 def check_portraits() -> None:
-    for rel in ["assets/portrait/karthik-pixel-crt.png", "assets/portrait/karthik-original.jpg"]:
+    for rel in [
+        "assets/portrait/karthik-source.jpg",
+        "assets/portrait/karthik-pixel-crt.png",
+        "assets/portrait/karthik-original.jpg",
+    ]:
         p = ROOT / rel
         if not p.exists() or p.stat().st_size < 10_000:
             ERRORS.append(f"Missing or suspiciously small portrait file: {rel}")
+
+    meta = check_json(
+        ROOT / "assets" / "portrait" / "portrait-meta.json",
+        ["engine", "output_size", "original_size", "mean_rgb_diff_vs_original", "color_distribution_pct"],
+    )
+    if meta:
+        ow, oh = meta.get("output_size", [0, 0])
+        if ow < 800 or oh < 800:
+            ERRORS.append(f"Pixel-ASCII portrait resolution too low: {ow}x{oh} (min 800x800)")
+        diff = float(meta.get("mean_rgb_diff_vs_original", 0))
+        if diff < 40.0:
+            ERRORS.append(
+                f"Pixel-ASCII portrait too close to original photo (mean RGB diff={diff}); expected genuine ASCII transformation"
+            )
+        dist = meta.get("color_distribution_pct", {})
+        active_colors = [k for k, v in dist.items() if float(v) >= 2.0]
+        if len(active_colors) < 4:
+            ERRORS.append(f"Portrait lacks multi-colour diversity: active colours >=2% are {active_colors}")
+        max_pct = max((float(v) for v in dist.values()), default=100.0)
+        if max_pct > 65.0:
+            ERRORS.append(f"Portrait is too monochrome (single colour dominates at {max_pct}%)")
+
+    # Verify site portrait toggle wiring & reduced-motion support
+    site_html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    site_css = (ROOT / "site" / "styles.css").read_text(encoding="utf-8")
+    if 'data-pixel="../assets/portrait/karthik-pixel-crt.png"' not in site_html:
+        ERRORS.append("site/index.html missing data-pixel attribute for Pixel-CRT portrait")
+    if 'data-original="../assets/portrait/karthik-original.jpg"' not in site_html:
+        ERRORS.append("site/index.html missing data-original attribute for HD Original portrait")
+    if "prefers-reduced-motion" not in site_css:
+        ERRORS.append("site/styles.css missing prefers-reduced-motion media query")
 
 
 def main() -> None:
