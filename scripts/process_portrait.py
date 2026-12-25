@@ -136,17 +136,18 @@ def build_foreground_mask(rgb_grid: Image.Image) -> list[list[bool]]:
 
 def generate_ascii_matrix(cropped: Image.Image, cols: int, rows: int) -> list[str]:
     """
-    High-clarity inverted ink-sketch ASCII matrix using ONLY ' .:-=+*#%@'
-    with face-region local contrast & UnsharpMask so eyes, glasses, eyebrows,
-    nose, moustache, and lips are razor-sharp and instantly recognizable.
+    High-definition POSITIVE-LUMINANCE ASCII portrait using ONLY ' .:-=+*#%@'.
+    On a dark #0d1117 terminal, positive luminance matches how human vision reads real photos:
+    - Illuminated facial skin (forehead, cheeks, nose bridge, chin, ears, collar) -> dense glowing @%#*+
+    - Dark facial features (eyes, pupils, eyebrows, glasses frames, nostrils, moustache, mouth) -> crisp dark cutouts ( .:)
+    - Dark hair & suit -> subtle textured silhouette (:-=) with bright glowing edge contours so the face is the unmistakable HD centerpiece!
     """
-    # Strong UnsharpMask before downsampling preserves fine facial details (glasses, pupils, moustache)
-    sharp = cropped.filter(ImageFilter.UnsharpMask(radius=2.5, percent=220, threshold=2))
-    enhanced = ImageEnhance.Contrast(sharp).enhance(1.28)
+    sharp = cropped.filter(ImageFilter.UnsharpMask(radius=2.2, percent=200, threshold=2))
+    enhanced = ImageEnhance.Contrast(sharp).enhance(1.22)
 
     rgb_grid = enhanced.resize((cols, rows), Image.Resampling.BILINEAR).convert("RGB")
     gray_hi = enhanced.convert("L")
-    edges_hi = ImageEnhance.Contrast(gray_hi.filter(ImageFilter.FIND_EDGES)).enhance(1.85)
+    edges_hi = ImageEnhance.Contrast(gray_hi.filter(ImageFilter.FIND_EDGES)).enhance(1.7)
 
     gray_grid = gray_hi.resize((cols, rows), Image.Resampling.BILINEAR)
     edge_grid = edges_hi.resize((cols, rows), Image.Resampling.BILINEAR)
@@ -155,27 +156,16 @@ def generate_ascii_matrix(cropped: Image.Image, cols: int, rows: int) -> list[st
     gray_px = gray_grid.load()
     edge_px = edge_grid.load()
 
-    # Separate percentile bounds for FACE region vs. overall subject so black suit/white shirt
-    # never compress the tonal range of eyes, glasses, nose, moustache & lips!
+    # Dedicated face-region luminance percentiles for maximum photographic clarity on face
     face_lums = sorted(
         gray_px[x, y] / 255.0
         for y in range(int(rows * 0.20), int(rows * 0.72))
         for x in range(int(cols * 0.24), int(cols * 0.76))
         if fg_mask[y][x]
     )
-    f_lo = face_lums[int(len(face_lums) * 0.04)] if face_lums else 0.12
-    f_hi = face_lums[int(len(face_lums) * 0.94)] if face_lums else 0.85
+    f_lo = face_lums[int(len(face_lums) * 0.05)] if face_lums else 0.12
+    f_hi = face_lums[int(len(face_lums) * 0.96)] if face_lums else 0.85
     f_span = max(0.22, f_hi - f_lo)
-
-    subj_lums = sorted(
-        gray_px[x, y] / 255.0
-        for y in range(rows)
-        for x in range(cols)
-        if fg_mask[y][x]
-    )
-    lo = subj_lums[int(len(subj_lums) * 0.02)] if subj_lums else 0.05
-    hi = subj_lums[int(len(subj_lums) * 0.98)] if subj_lums else 0.95
-    span = max(0.25, hi - lo)
 
     ramp_len = len(ASCII_RAMP)
     lines: list[str] = []
@@ -191,22 +181,29 @@ def generate_ascii_matrix(cropped: Image.Image, cols: int, rows: int) -> list[st
             raw_lum = gray_px[x, y] / 255.0
             edge = edge_px[x, y] / 255.0
 
-            # Smooth blend weight for facial region (eyes, glasses, nose, moustache, mouth)
+            # Smooth face mask centered on Karthik's face
             fx = max(0.0, 1.0 - abs(nx - 0.50) / 0.28)
-            fy = max(0.0, 1.0 - abs(ny - 0.45) / 0.27)
-            face_w = min(1.0, (fx * fy) * 2.2)
+            fy = max(0.0, 1.0 - abs(ny - 0.46) / 0.28)
+            face_w = min(1.0, (fx * fy) * 2.4)
 
-            global_norm = max(0.0, min(1.0, (raw_lum - lo) / span))
-            face_norm = max(0.0, min(1.0, (raw_lum - f_lo) / f_span))
-            # S-curve contrast boost inside face so glasses/eyes/moustache pop as @%#* while cheeks sculpt smoothly
-            face_s = face_norm * face_norm * (3.0 - 2.0 * face_norm)
-            norm_lum = global_norm * (1.0 - face_w) + face_s * face_w
-
-            ink = (1.0 - norm_lum) ** (0.88 if face_w > 0.3 else 0.96)
-            ink = min(1.0, ink * 0.90 + edge * (0.42 if face_w > 0.3 else 0.22))
-
-            idx = max(1, min(ramp_len - 1, int(ink * (ramp_len - 1))))
-            row_chars.append(ASCII_RAMP[idx])
+            if face_w > 0.35:
+                # POSITIVE LUMINANCE on face: bright skin = dense @%#*+, dark eyes/glasses/moustache/eyebrows = crisp dark cutouts!
+                fn = max(0.0, min(1.0, (raw_lum - f_lo) / f_span))
+                # Gentle contrast curve so eyes/glasses/moustache stay sharply dark while skin glows clearly
+                pos = fn ** 1.12
+                density = pos * 0.96
+                idx = max(0, min(ramp_len - 1, int(density * (ramp_len - 1))))
+                # Keep very dark eyes/glasses/moustache truly dark (' ' or '.') for instant photographic recognition!
+                row_chars.append(ASCII_RAMP[idx])
+            else:
+                # Hair, white shirt collar, red tie, and black suit:
+                # Bright collar & tie glow cleanly; black hair & suit get clean structured silhouette + glowing edges
+                if raw_lum > 0.35:
+                    density = min(1.0, raw_lum * 0.95)
+                else:
+                    density = min(0.58, 0.16 + raw_lum * 0.85 + edge * 0.42)
+                idx = max(1, min(ramp_len - 1, int(density * (ramp_len - 1))))
+                row_chars.append(ASCII_RAMP[idx])
         lines.append("".join(row_chars))
 
     return lines
