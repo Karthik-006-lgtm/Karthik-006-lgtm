@@ -207,6 +207,94 @@ def generate_stats_dashboard(stats: dict) -> Path:
     return out_path
 
 
+def generate_activity_card(projects: list[dict], stats: dict) -> Path:
+    """Generate 'Spent My Time' coding activity & engineering allocation SVG (1000x260) from live repo data."""
+    w, h = 1000, 260
+    langs = stats.get("top_languages", [])[:5]
+    updated_date = (stats.get("generated_at") or "")[:10]
+
+    # Left column: Top 5 Languages Time/Code Share Bars
+    left_rows = []
+    for idx, lang in enumerate(langs):
+        y = 76 + idx * 34
+        lname = lang["name"]
+        pct = lang["percent"]
+        color = LANG_COLORS.get(lname, "#00f5ff")
+        bar_w = max(8.0, min(260.0, (pct / 35.0) * 260.0))
+        left_rows.append(
+            f'  <text x="36" y="{y}" fill="#e6edf3" font-size="13" font-weight="700">{escape(lname)}</text>\n'
+            f'  <rect x="148" y="{y - 12}" width="260" height="14" rx="4" fill="#16203c"/>\n'
+            f'  <rect x="148" y="{y - 12}" width="{bar_w:.1f}" height="14" rx="4" fill="{color}"/>\n'
+            f'  <text x="420" y="{y}" fill="{color}" font-size="12.5" font-weight="700">{pct:.1f}%</text>'
+        )
+
+    # Right column: Engineering Domain Allocation computed from real public repositories
+    domain_bytes = {
+        "Full-Stack & Web": 0,
+        "AI / ML & MCP": 0,
+        "Enterprise Java": 0,
+        "Cloud & DevOps": 0,
+    }
+    for p in projects:
+        total_p = sum(int(v) for v in (p.get("languages") or {}).values()) or 1
+        cat = (p.get("category") or "").lower()
+        if "java" in cat:
+            domain_bytes["Enterprise Java"] += total_p
+        elif "ai" in cat or "ml" in cat or "mcp" in cat:
+            domain_bytes["AI / ML & MCP"] += total_p
+        else:
+            domain_bytes["Full-Stack & Web"] += total_p
+        # Cloud/DevOps contribution across containerized & CI-enabled repos
+        if p.get("repo_name") in ("Wipro-CPP-Project", "interviewMCP", "MINIPROJECT", "pharmacy-management-system"):
+            domain_bytes["Cloud & DevOps"] += int(total_p * 0.22)
+
+    dom_total = sum(domain_bytes.values()) or 1
+    dom_colors = ["#00f5ff", "#bc8cff", "#ff7bb0", "#7ee787"]
+    right_rows = []
+    for idx, (dname, dval) in enumerate(domain_bytes.items()):
+        y = 82 + idx * 40
+        pct = round((dval / dom_total) * 100.0, 1)
+        color = dom_colors[idx % len(dom_colors)]
+        bar_w = max(12.0, min(220.0, (pct / 45.0) * 220.0))
+        right_rows.append(
+            f'  <text x="530" y="{y}" fill="#e6edf3" font-size="13" font-weight="700">{escape(dname)}</text>\n'
+            f'  <rect x="688" y="{y - 12}" width="220" height="14" rx="4" fill="#16203c"/>\n'
+            f'  <rect x="688" y="{y - 12}" width="{bar_w:.1f}" height="14" rx="4" fill="{color}"/>\n'
+            f'  <text x="920" y="{y}" fill="{color}" font-size="12.5" font-weight="700">{pct:.1f}%</text>'
+        )
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Spent My Time — Coding Activity Breakdown">
+  <title>Spent My Time — Coding Activity Breakdown</title>
+  <defs>
+    <pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#00f5ff" fill-opacity="0.035"/>
+    </pattern>
+    <linearGradient id="neonBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="50%" stop-color="#bc8cff"/>
+      <stop offset="100%" stop-color="#ff2e97"/>
+    </linearGradient>
+  </defs>
+  <style>
+    text {{ font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }}
+  </style>
+  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="#0d1117" stroke="url(#neonBorder)" stroke-width="1.5"/>
+  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="url(#crt)"/>
+
+  <text x="36" y="38" fill="#00f5ff" font-size="13.5" font-weight="700" letter-spacing="1.2">&gt; LANGUAGE OUTPUT SHARE</text>
+  <text x="530" y="38" fill="#bc8cff" font-size="13.5" font-weight="700" letter-spacing="1.2">&gt; ENGINEERING FOCUS ALLOCATION</text>
+  <text x="{w-36}" y="38" text-anchor="end" fill="#64748b" font-size="11">Synced {escape(updated_date)}</text>
+  <line x1="500" y1="54" x2="500" y2="236" stroke="#1e2d52" stroke-width="1" stroke-dasharray="4 4"/>
+
+{chr(10).join(left_rows)}
+{chr(10).join(right_rows)}
+</svg>
+"""
+    out_path = STATS_SVG_DIR / "github-activity.svg"
+    out_path.write_text(svg.strip() + "\n", encoding="utf-8")
+    return out_path
+
+
 def update_readme_projects(projects: list[dict]) -> None:
     readme_path = ROOT / "README.md"
     if not readme_path.exists():
@@ -244,8 +332,9 @@ def main() -> None:
         generate_project_card(p)
 
     generate_stats_dashboard(stats_data)
+    generate_activity_card(projects, stats_data)
     update_readme_projects(projects)
-    print(f"Generated {len(projects)} project cards and stats dashboard.")
+    print(f"Generated {len(projects)} project cards, stats dashboard, and coding activity card.")
 
 
 if __name__ == "__main__":

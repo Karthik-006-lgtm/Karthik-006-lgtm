@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="232" viewBox="0 0 1000 232" role="img" aria-label="About Karthikeyan V">
+  <title>About Karthikeyan V</title>
+  <style>
+  svg { animation: fxin .7s ease-out both; }
+  @keyframes fxin { from { opacity: 0; } to { opacity: 1; } }
+  text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; white-space: pre; }
+  .fi { animation: fi 14s infinite both; }
+  @keyframes fi { 0% { opacity: 0; } 5% { opacity: 1; } 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  .pulse { animation: fxbreath 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes fxbreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(.965); } }
+</style>
+  <defs>
+    
+  <linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0" spreadMethod="repeat">
+    <stop offset="0" stop-color="#ff5f6d"/>
+    <stop offset=".2" stop-color="#ffc371"/>
+    <stop offset=".4" stop-color="#7ee787"/>
+    <stop offset=".58" stop-color="#00f5ff"/>
+    <stop offset=".78" stop-color="#58a6ff"/>
+    <stop offset=".9" stop-color="#bc8cff"/>
+    <stop offset="1" stop-color="#ff5f6d"/>
+    <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1000 0" dur="7s" repeatCount="indefinite"/>
+  </linearGradient>
+  <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#00f5ff"/>
+    <stop offset=".45" stop-color="#58a6ff"/>
+    <stop offset=".75" stop-color="#bc8cff"/>
+    <stop offset="1" stop-color="#ff2e97"/>
+  </linearGradient>
+  <pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse">
+    <rect width="4" height="1" fill="#00f5ff" fill-opacity="0.035"/>
+  </pattern>
+  <filter id="fxg" x="-20%" y="-40%" width="140%" height="180%">
+    <feGaussianBlur stdDeviation="3.2"/>
+  </filter>
+  <linearGradient id="fxshoot" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0.95"/>
+  </linearGradient>
+
+    <clipPath id="fxcard"><rect x="1" y="1" width="998" height="230" rx="12"/></clipPath>
+  </defs>
+  <rect x=".8" y=".8" width="998.4" height="230.4" rx="12" fill="#0d1117" stroke="url(#bd)" stroke-width="1.5"/>
+  <rect x=".8" y=".8" width="998.4" height="230.4" rx="12" fill="url(#crt)"/>
+  <g clip-path="url(#fxcard)">
+<g transform="translate(806,108)"><path d="M0,-3.7 L1.04,-1.04 L3.7,0 L1.04,1.04 L0,3.7 L-1.04,1.04 L-3.7,0 L-1.04,-1.04 Z" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".12;.95;.12" dur="3.5s" begin="1.6s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values=".55;1.15;.55" dur="3.5s" begin="1.6s" repeatCount="indefinite"/></path></g>
+<circle cx="716" cy="111" r="1.5" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="4.3s" begin="1.6s" repeatCount="indefinite"/></circle>
+<circle cx="60" cy="145" r="2.0" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="2.8s" begin="0.9s" repeatCount="indefinite"/></circle>
+<circle cx="649" cy="203" r="1.5" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="4.1s" begin="2.0s" repeatCount="indefinite"/></circle>
+<g transform="translate(358,131)"><path d="M0,-5.1 L1.43,-1.43 L5.1,0 L1.43,1.43 L0,5.1 L-1.43,1.43 L-5.1,0 L-1.43,-1.43 Z" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".12;.95;.12" dur="2.3s" begin="1.8s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values=".55;1.15;.55" dur="2.3s" begin="1.8s" repeatCount="indefinite"/></path></g>
+<circle cx="748" cy="178" r="1.5" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="2.1s" begin="0.9s" repeatCount="indefinite"/></circle>
+<circle cx="481" cy="130" r="1.1" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="4.1s" begin="1.9s" repeatCount="indefinite"/></circle>
+<circle cx="976" cy="55" r="1.1" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="4.1s" begin="2.9s" repeatCount="indefinite"/></circle>
+<g transform="translate(413,76)"><path d="M0,-3.7 L1.04,-1.04 L3.7,0 L1.04,1.04 L0,3.7 L-1.04,1.04 L-3.7,0 L-1.04,-1.04 Z" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".12;.95;.12" dur="2.0s" begin="0.8s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values=".55;1.15;.55" dur="2.0s" begin="0.8s" repeatCount="indefinite"/></path></g>
+<circle cx="390" cy="42" r="2.0" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="4.1s" begin="2.6s" repeatCount="indefinite"/></circle>
+<g transform="translate(322,63) rotate(22)"><rect x="-46" y="-1" width="46" height="2" rx="1" fill="url(#fxshoot)" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.02;0.09;1" dur="12.4s" begin="2.5s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;170 0;170 0" keyTimes="0;0.09;1" dur="12.4s" begin="2.5s" repeatCount="indefinite"/></rect></g>
+<g transform="translate(479,32) rotate(22)"><rect x="-46" y="-1" width="46" height="2" rx="1" fill="url(#fxshoot)" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.02;0.09;1" dur="10.0s" begin="2.7s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;170 0;170 0" keyTimes="0;0.09;1" dur="10.0s" begin="2.7s" repeatCount="indefinite"/></rect></g>
+</g>
+  <g class="fi" style="animation-delay:0.15s"><text x="34" y="54" fill="#00f5ff" font-size="14.5" font-weight="bold">01 //</text><text x="96" y="54" fill="#e6edf3" font-size="14.5">Full-Stack Developer &amp; B.Tech AI and Data Science student (Class of 2027, CGPA 8.26).</text></g>
+<g class="fi" style="animation-delay:0.30s"><text x="34" y="88" fill="#58a6ff" font-size="14.5" font-weight="bold">02 //</text><text x="96" y="88" fill="#e6edf3" font-size="14.5">I architect end-to-end systems bridging Java (Spring Boot 3.2/3.5), Python (FastAPI/Flask),</text></g>
+<g class="fi" style="animation-delay:0.45s"><text x="34" y="122" fill="#bc8cff" font-size="14.5" font-weight="bold">03 //</text><text x="96" y="122" fill="#e6edf3" font-size="14.5">and React/TypeScript frontends with PostgreSQL, MySQL 8, MongoDB &amp; AWS Cloud.</text></g>
+<g class="fi" style="animation-delay:0.60s"><text x="34" y="156" fill="#ff7bb0" font-size="14.5" font-weight="bold">04 //</text><text x="96" y="156" fill="#e6edf3" font-size="14.5">Built 6-tool Model Context Protocol (MCP) runtimes, Gemini AI apps &amp; scikit-learn models.</text></g>
+<g class="fi" style="animation-delay:0.75s"><text x="34" y="190" fill="#7ee787" font-size="14.5" font-weight="bold">05 //</text><text x="96" y="190" fill="#e6edf3" font-size="14.5">Recognized as 1st Place Hackathon Winner with 1 published research paper &amp; 92/92 pytest CI.</text></g>
+  <text x="34" y="210" fill="#8b9cc0" font-size="12.5">&gt; STATUS: Open to Full-Stack / Backend / AI Engineering Internships &amp; SDE Roles</text>
+</svg>

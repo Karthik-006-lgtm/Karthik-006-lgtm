@@ -1,24 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="242" height="68" viewBox="0 0 242 68" role="img" aria-label="MySQL 8 — Relational JPA">
   <title>MySQL 8 — Relational JPA</title>
-  <defs>
-    <pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#38bdf8" fill-opacity="0.04"/>
-    </pattern>
-  </defs>
   <style>
-    text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
-  </style>
-  <rect x="1.5" y="1.5" width="239" height="65" rx="8" fill="#0b1021" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.4"/>
-  <rect x="1.5" y="1.5" width="239" height="65" rx="8" fill="url(#crt)"/>
-  <!-- Pixel corner notches -->
-  <rect x="6" y="6" width="5" height="2" fill="#38bdf8"/>
-  <rect x="6" y="6" width="2" height="5" fill="#38bdf8"/>
-  <rect x="231" y="60" width="5" height="2" fill="#38bdf8"/>
-  <rect x="234" y="57" width="2" height="5" fill="#38bdf8"/>
-  <!-- Pixel icon badge -->
-  <rect x="14" y="15" width="38" height="38" rx="6" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="1.2"/>
-  <text x="33" y="39" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="800">MY</text>
-  <!-- Labels -->
-  <text x="64" y="32" fill="#e6edf3" font-size="14" font-weight="700">MySQL 8</text>
-  <text x="64" y="49" fill="#8b9cc0" font-size="11">Relational JPA</text>
+  svg { animation: fxin .7s ease-out both; }
+  @keyframes fxin { from { opacity: 0; } to { opacity: 1; } }
+  text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; white-space: pre; }
+  .fi { animation: fi 14s infinite both; }
+  @keyframes fi { 0% { opacity: 0; } 5% { opacity: 1; } 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  .pulse { animation: fxbreath 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes fxbreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(.965); } }
+</style>
+  <defs>
+    <filter id="fxg" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <g class="pulse" style="animation-delay:-2.07s">
+    <g transform="translate(5,5)">
+      <rect x="1" y="1" width="230" height="56" rx="10" fill="none" stroke="#38bdf8" stroke-width="3" filter="url(#fxg)" opacity=".15">
+        <animate attributeName="opacity" values=".12;.55;.12" dur="3.6s" begin="2.43s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="1" y="1" width="230" height="56" rx="10" fill="#161b22" stroke="#38bdf8" stroke-opacity=".62"/>
+      <rect x="13" y="12" width="34" height="34" rx="7" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.8"/>
+      <text x="30" y="34" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="800">MY</text>
+      <text x="58" y="27" fill="#e6edf3" font-size="14" font-weight="bold">MySQL 8</text>
+      <text x="58" y="44" fill="#8b9cc0" font-size="11">Relational JPA</text>
+    </g>
+  </g>
 </svg>

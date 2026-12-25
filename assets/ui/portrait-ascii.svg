@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" role="img" aria-label="Karthikeyan V — Animated Rainbow-Neon ASCII Portrait">
+  <title>Karthikeyan V — Animated Rainbow-Neon ASCII Portrait</title>
+  <style>
+  svg { animation: fxin .7s ease-out both; }
+  @keyframes fxin { from { opacity: 0; } to { opacity: 1; } }
+  text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; white-space: pre; }
+  .fi { animation: fi 14s infinite both; }
+  @keyframes fi { 0% { opacity: 0; } 5% { opacity: 1; } 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  .pulse { animation: fxbreath 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes fxbreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(.965); } }
+</style>
+  <defs>
+    
+  <linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0" spreadMethod="repeat">
+    <stop offset="0" stop-color="#ff5f6d"/>
+    <stop offset=".2" stop-color="#ffc371"/>
+    <stop offset=".4" stop-color="#7ee787"/>
+    <stop offset=".58" stop-color="#00f5ff"/>
+    <stop offset=".78" stop-color="#58a6ff"/>
+    <stop offset=".9" stop-color="#bc8cff"/>
+    <stop offset="1" stop-color="#ff5f6d"/>
+    <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1000 0" dur="7s" repeatCount="indefinite"/>
+  </linearGradient>
+  <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#00f5ff"/>
+    <stop offset=".45" stop-color="#58a6ff"/>
+    <stop offset=".75" stop-color="#bc8cff"/>
+    <stop offset="1" stop-color="#ff2e97"/>
+  </linearGradient>
+  <pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse">
+    <rect width="4" height="1" fill="#00f5ff" fill-opacity="0.035"/>
+  </pattern>
+  <filter id="fxg" x="-20%" y="-40%" width="140%" height="180%">
+    <feGaussianBlur stdDeviation="3.2"/>
+  </filter>
+  <linearGradient id="fxshoot" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0.95"/>
+  </linearGradient>
+
+    <clipPath id="fxcard"><rect x="1" y="1" width="998" height="538" rx="12"/></clipPath>
+    <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="250" y1="24" x2="750" y2="510" spreadMethod="repeat">
+      <stop offset="0.000" stop-color="#ffffff"/>
+      <stop offset="0.143" stop-color="#00f5ff"/>
+      <stop offset="0.286" stop-color="#7ee787"/>
+      <stop offset="0.429" stop-color="#ffc371"/>
+      <stop offset="0.571" stop-color="#ff7bb0"/>
+      <stop offset="0.714" stop-color="#bc8cff"/>
+      <stop offset="0.857" stop-color="#58a6ff"/>
+      <stop offset="1.000" stop-color="#ffffff"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="500 486" dur="10s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+  <rect x=".8" y=".8" width="998.4" height="538.4" rx="12" fill="#0d1117" stroke="url(#bd)" stroke-width="1.6"/>
+  <rect x=".8" y=".8" width="998.4" height="538.4" rx="12" fill="url(#crt)"/>
+  <g clip-path="url(#fxcard)">
+<g transform="translate(678,124)"><path d="M0,-3.8 L1.06,-1.06 L3.8,0 L1.06,1.06 L0,3.8 L-1.06,1.06 L-3.8,0 L-1.06,-1.06 Z" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".12;.95;.12" dur="2.1s" begin="1.0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values=".55;1.15;.55" dur="2.1s" begin="1.0s" repeatCount="indefinite"/></path></g>
+<circle cx="778" cy="114" r="1.1" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="3.6s" begin="3.4s" repeatCount="indefinite"/></circle>
+<circle cx="628" cy="442" r="1.1" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="2.1s" begin="0.4s" repeatCount="indefinite"/></circle>
+<circle cx="541" cy="37" r="2.0" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="3.3s" begin="2.7s" repeatCount="indefinite"/></circle>
+<g transform="translate(582,439)"><path d="M0,-5.3 L1.48,-1.48 L5.3,0 L1.48,1.48 L0,5.3 L-1.48,1.48 L-5.3,0 L-1.48,-1.48 Z" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".12;.95;.12" dur="2.5s" begin="2.2s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values=".55;1.15;.55" dur="2.5s" begin="2.2s" repeatCount="indefinite"/></path></g>
+<circle cx="30" cy="173" r="1.1" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="3.7s" begin="1.3s" repeatCount="indefinite"/></circle>
+<circle cx="244" cy="354" r="1.5" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="2.2s" begin="1.4s" repeatCount="indefinite"/></circle>
+<circle cx="891" cy="362" r="2.0" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="3.4s" begin="3.1s" repeatCount="indefinite"/></circle>
+<g transform="translate(494,137)"><path d="M0,-4.6 L1.29,-1.29 L4.6,0 L1.29,1.29 L0,4.6 L-1.29,1.29 L-4.6,0 L-1.29,-1.29 Z" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".12;.95;.12" dur="4.3s" begin="1.4s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values=".55;1.15;.55" dur="4.3s" begin="1.4s" repeatCount="indefinite"/></path></g>
+<circle cx="873" cy="380" r="1.1" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="3.4s" begin="2.7s" repeatCount="indefinite"/></circle>
+<circle cx="701" cy="243" r="1.1" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="3.9s" begin="3.7s" repeatCount="indefinite"/></circle>
+<circle cx="911" cy="113" r="1.5" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="2.9s" begin="1.7s" repeatCount="indefinite"/></circle>
+<g transform="translate(190,389)"><path d="M0,-5.0 L1.4,-1.4 L5.0,0 L1.4,1.4 L0,5.0 L-1.4,1.4 L-5.0,0 L-1.4,-1.4 Z" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".12;.95;.12" dur="2.9s" begin="2.5s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values=".55;1.15;.55" dur="2.9s" begin="2.5s" repeatCount="indefinite"/></path></g>
+<circle cx="723" cy="83" r="2.0" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="3.5s" begin="0.7s" repeatCount="indefinite"/></circle>
+<g transform="translate(370,91) rotate(22)"><rect x="-46" y="-1" width="46" height="2" rx="1" fill="url(#fxshoot)" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.02;0.09;1" dur="10.6s" begin="2.3s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;170 0;170 0" keyTimes="0;0.09;1" dur="10.6s" begin="2.3s" repeatCount="indefinite"/></rect></g>
+<g transform="translate(775,120) rotate(22)"><rect x="-46" y="-1" width="46" height="2" rx="1" fill="url(#fxshoot)" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.02;0.09;1" dur="11.4s" begin="5.2s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;170 0;170 0" keyTimes="0;0.09;1" dur="11.4s" begin="5.2s" repeatCount="indefinite"/></rect></g>
+</g>
+  <text x="456.5" y="119.0" font-size="6.1" fill="url(#g2)" textLength="21.8" lengthAdjust="spacing">***&#160;*</text>
+<text x="434.8" y="125.5" font-size="6.1" fill="url(#g2)" textLength="30.4" lengthAdjust="spacing">*****#*</text>
+<text x="413.0" y="132.0" font-size="6.1" fill="url(#g2)" textLength="108.7" lengthAdjust="spacing">***#**&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;******</text>
+<text x="391.2" y="138.5" font-size="6.1" fill="url(#g2)" textLength="143.5" lengthAdjust="spacing">####***###*&#160;&#160;=&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*&#160;&#160;&#160;&#160;&#160;*****</text>
+<text x="382.6" y="145.0" font-size="6.1" fill="url(#g2)" textLength="152.2" lengthAdjust="spacing">*#############*+&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;*********##</text>
+<text x="378.2" y="151.5" font-size="6.1" fill="url(#g2)" textLength="156.6" lengthAdjust="spacing">*##%###########**#####*&#160;&#160;&#160;*#####*+*#</text>
+<text x="373.9" y="158.0" font-size="6.1" fill="url(#g2)" textLength="165.3" lengthAdjust="spacing">*##%%########*#****#%%#####*###%%#**#*</text>
+<text x="369.5" y="164.5" font-size="6.1" fill="url(#g2)" textLength="169.6" lengthAdjust="spacing">*########**+**+**#####%%%%%%####%%##***</text>
+<text x="365.1" y="171.0" font-size="6.1" fill="url(#g2)" textLength="174.0" lengthAdjust="spacing">***##%%%%##*+*######%%%%%%%%%##########*</text>
+<text x="356.4" y="177.5" font-size="6.1" fill="url(#g2)" textLength="182.7" lengthAdjust="spacing">*##**#####**##**###%%%%%%%%%%%%%%######%%#</text>
+<text x="352.1" y="184.0" font-size="6.1" fill="url(#g2)" textLength="217.5" lengthAdjust="spacing">**#########++###############%%%%%####%##%%#*******</text>
+<text x="352.1" y="190.5" font-size="6.1" fill="url(#g2)" textLength="221.8" lengthAdjust="spacing">*#*####%%%%%###%%%%%%########******##%%%%%%#*******</text>
+<text x="352.1" y="197.0" font-size="6.1" fill="url(#g2)" textLength="221.8" lengthAdjust="spacing">######%%%%%%%%%%%%%%%####*++======++*#%%%%%%###***#</text>
+<text x="352.1" y="203.5" font-size="6.1" fill="url(#g2)" textLength="221.8" lengthAdjust="spacing">##%%##%%%%%%%%%#####**+++=---:::--==+*#%%##%%%%###*</text>
+<text x="352.1" y="210.0" font-size="6.1" fill="url(#g2)" textLength="221.8" lengthAdjust="spacing">##%%%%%%%%%%%###***++==-:...:::::--=+*#%%#*#%%%%%##</text>
+<text x="352.1" y="216.5" font-size="6.1" fill="url(#g2)" textLength="221.8" lengthAdjust="spacing">*#%%%%%%%#####**++==-::......:::::--=*#%%#*#%%%%%%#</text>
+<text x="356.4" y="223.0" font-size="6.1" fill="url(#g2)" textLength="213.1" lengthAdjust="spacing">#%%%%%%#*****++=-:::::::::::::::::--+#%%%##%%%%%%</text>
+<text x="356.4" y="229.5" font-size="6.1" fill="url(#g2)" textLength="213.1" lengthAdjust="spacing">#%%%%%%*=+*+++=--------------::::::-=*%%%%%%%%%%%</text>
+<text x="360.8" y="236.0" font-size="6.1" fill="url(#g2)" textLength="204.4" lengthAdjust="spacing">#%%%%#+==****+++++++++++****++==--==+#%%%%%%%%%</text>
+<text x="360.8" y="242.5" font-size="6.1" fill="url(#g2)" textLength="204.4" lengthAdjust="spacing">*%%%%#=+*#########***########***+*##++++*%%%%%#</text>
+<text x="365.1" y="249.0" font-size="6.1" fill="url(#g2)" textLength="195.7" lengthAdjust="spacing">#%%%#**+***###########**#######**#*+++#%%%###</text>
+<text x="369.5" y="255.5" font-size="6.1" fill="url(#g2)" textLength="191.4" lengthAdjust="spacing">%#%%+=+*#+*###*#%###***####**##*#*++=*#%##*#</text>
+<text x="373.9" y="262.0" font-size="6.1" fill="url(#g2)" textLength="187.0" lengthAdjust="spacing">#%#==+*++**##*#*--*****#**+*+++*++=-+######</text>
+<text x="378.2" y="268.5" font-size="6.1" fill="url(#g2)" textLength="182.7" lengthAdjust="spacing">%#==+++++***+*=:.=*++++++====-+==--=*##%#*</text>
+<text x="378.2" y="275.0" font-size="6.1" fill="url(#g2)" textLength="178.3" lengthAdjust="spacing">#*=-=====+++++-:.:=*++===-----===--=**###</text>
+<text x="378.2" y="281.5" font-size="6.1" fill="url(#g2)" textLength="178.3" lengthAdjust="spacing">#+========+++-::.::=+++==-----======+**+*</text>
+<text x="378.2" y="288.0" font-size="6.1" fill="url(#g2)" textLength="174.0" lengthAdjust="spacing">++=+++++++*+---::::::=*++=====+======+++</text>
+<text x="382.6" y="294.5" font-size="6.1" fill="url(#g2)" textLength="169.6" lengthAdjust="spacing">=-==+++++*+=+====+++++*+++++++========-</text>
+<text x="382.6" y="301.0" font-size="6.1" fill="url(#g2)" textLength="165.3" lengthAdjust="spacing">=-==++++**+*#**+*#**+++*++++++++===+==</text>
+<text x="382.6" y="307.5" font-size="6.1" fill="url(#g2)" textLength="156.6" lengthAdjust="spacing">==-==++***+**#####*+=++**+++++++++++</text>
+<text x="391.2" y="314.0" font-size="6.1" fill="url(#g2)" textLength="147.9" lengthAdjust="spacing">--=++**######**##*++****++++++++++</text>
+<text x="391.2" y="320.5" font-size="6.1" fill="url(#g2)" textLength="147.9" lengthAdjust="spacing">--==+*###****++**#**##**++++++++++</text>
+<text x="395.6" y="327.0" font-size="6.1" fill="url(#g2)" textLength="143.5" lengthAdjust="spacing">-==+*####******+**###**+++++++*++</text>
+<text x="395.6" y="333.5" font-size="6.1" fill="url(#g2)" textLength="143.5" lengthAdjust="spacing">-===+***++===---==++***+++++****+</text>
+<text x="400.0" y="340.0" font-size="6.1" fill="url(#g2)" textLength="139.2" lengthAdjust="spacing">===+*+++========+==+***********+</text>
+<text x="404.3" y="346.5" font-size="6.1" fill="url(#g2)" textLength="174.0" lengthAdjust="spacing">==++++++++***+++++++**********+&#160;&#160;------:</text>
+<text x="408.6" y="353.0" font-size="6.1" fill="url(#g2)" textLength="174.0" lengthAdjust="spacing">==++**+++++++++++++**********+&#160;&#160;+*****+.</text>
+<text x="413.0" y="359.5" font-size="6.1" fill="url(#g2)" textLength="174.0" lengthAdjust="spacing">=++*****+++++++++*****####**+===+*##*:..</text>
+<text x="413.0" y="366.0" font-size="6.1" fill="url(#g2)" textLength="174.0" lengthAdjust="spacing">=+++********+++****######**===--::=+:...</text>
+<text x="413.0" y="372.5" font-size="6.1" fill="url(#g2)" textLength="178.3" lengthAdjust="spacing">**+++************#######**+----::........</text>
+<text x="413.0" y="379.0" font-size="6.1" fill="url(#g2)" textLength="182.7" lengthAdjust="spacing">##+++******#############**=----:..........</text>
+<text x="404.3" y="385.5" font-size="6.1" fill="url(#g2)" textLength="217.5" lengthAdjust="spacing">=*#%*==++**###############*+===-:....:............</text>
+<text x="373.9" y="392.0" font-size="6.1" fill="url(#g2)" textLength="261.0" lengthAdjust="spacing">......-+*#%#+++++**#############**++=-:....:...::...........</text>
+<text x="273.8" y="398.5" font-size="6.1" fill="url(#g2)" textLength="374.1" lengthAdjust="spacing">..........................:::-+*#%#**++*****###########**++=-....:...:................</text>
+<text x="247.7" y="405.0" font-size="6.1" fill="url(#g2)" textLength="443.7" lengthAdjust="spacing">.......&#160;..&#160;&#160;&#160;&#160;............::::-:::-=++*%%#*********###########*+=:....::..:...........................</text>
+<text x="308.6" y="411.5" font-size="6.1" fill="url(#g2)" textLength="391.5" lengthAdjust="spacing">............::--:----+++*%%###***********#######+-.....::..-........................-:++=-</text>
+<text x="308.6" y="418.0" font-size="6.1" fill="url(#g2)" textLength="382.8" lengthAdjust="spacing">..........::-------:-+++*%%####**********######=......::.:-:..........................=+</text>
+<text x="308.6" y="424.5" font-size="6.1" fill="url(#g2)" textLength="382.8" lengthAdjust="spacing">........::----------++=+##%#########*****####*-:.....:-::=-............................-</text>
+<text x="308.6" y="431.0" font-size="6.1" fill="url(#g2)" textLength="387.1" lengthAdjust="spacing">......::----=------+#*=++*##########*****##+--+##=:.:-::=-...............................</text>
+<text x="247.7" y="437.5" font-size="6.1" fill="url(#g2)" textLength="504.6" lengthAdjust="spacing">+=&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.....::----==--===+####***##++************+++#%%%%*--::=:...................................&#160;&#160;&#160;&#160;&#160;&#160;-+==</text>
+<text x="308.6" y="444.0" font-size="6.1" fill="url(#g2)" textLength="443.7" lengthAdjust="spacing">....:-----==---==+##**###*****++***********##%%####=-:-:......................................&#160;&#160;&#160;&#160;=++=</text>
+<text x="247.7" y="450.5" font-size="6.1" fill="url(#g2)" textLength="504.6" lengthAdjust="spacing">-==&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.....-----===---==+**++++++=+*##++******+++*###***##*==:........................................=&#160;*****</text>
+<text x="247.7" y="457.0" font-size="6.1" fill="url(#g2)" textLength="504.6" lengthAdjust="spacing">=+=-&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.....:----===-:-=--=+========-=+++++*#*+==+*#****+++**+:..........................................-+****</text>
+<text x="247.7" y="463.5" font-size="6.1" fill="url(#g2)" textLength="504.6" lengthAdjust="spacing">=++:&#160;&#160;&#160;&#160;&#160;&#160;&#160;......-----==-------===---------=++==+*+==****++++++++=:.............................................--=-</text>
+<text x="247.7" y="470.0" font-size="6.1" fill="url(#g2)" textLength="504.6" lengthAdjust="spacing">===---&#160;&#160;&#160;&#160;......:--=-===--=-:--==------------=====+****++++======:..............::.:::::..::................::--:::.</text>
+<text x="247.7" y="476.5" font-size="6.1" fill="url(#g2)" textLength="504.6" lengthAdjust="spacing">---:--::........--==-==--=-::-----------------==+*#*+++===-:-===:..................:::::::::::............:.........</text>
+<text x="247.7" y="483.0" font-size="6.1" fill="url(#g2)" textLength="504.6" lengthAdjust="spacing">+...........:.::--=-==--=-::-----------------=+*+*++=====-:...:....................::::-::---:::........::..........</text>
+<text x="247.7" y="489.5" font-size="6.1" fill="url(#g2)" textLength="504.6" lengthAdjust="spacing">=-----=-..:::::--====--==-:-----------------==*+++====-.:........................::::---:----::::.:....::..........:</text>
+<text x="247.7" y="496.0" font-size="6.1" fill="url(#g2)" textLength="504.6" lengthAdjust="spacing">+++===+-.::-----====--=--:------------------=++=======:...........................:::--=-=-----::::..:::.........:..</text>
+<text x="247.7" y="502.5" font-size="6.1" fill="url(#g2)" textLength="504.6" lengthAdjust="spacing">++====-::-------===--=--:---=--------------==+====----...........................::::--=-==-----::::::-:..........:.</text>
+<text x="247.7" y="509.0" font-size="6.1" fill="url(#g2)" textLength="504.6" lengthAdjust="spacing">:-=====----=-=--==-===-::-===---------:----======---:............................::::--=-===--------:=:............:</text>
+<text x="247.7" y="515.5" font-size="6.1" fill="url(#g2)" textLength="504.6" lengthAdjust="spacing">--+*+-=*======--=-===----===---------------=======-..............::..............::---=+=====--=-==-=-..::..........</text>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-label="Thanks for visiting my profile!">
+  <title>Thanks for visiting my profile!</title>
+  <style>
+  svg { animation: fxin .7s ease-out both; }
+  @keyframes fxin { from { opacity: 0; } to { opacity: 1; } }
+  text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; white-space: pre; }
+  .fi { animation: fi 14s infinite both; }
+  @keyframes fi { 0% { opacity: 0; } 5% { opacity: 1; } 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  .pulse { animation: fxbreath 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes fxbreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(.965); } }
+</style>
+  <defs>
+    
+  <linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0" spreadMethod="repeat">
+    <stop offset="0" stop-color="#ff5f6d"/>
+    <stop offset=".2" stop-color="#ffc371"/>
+    <stop offset=".4" stop-color="#7ee787"/>
+    <stop offset=".58" stop-color="#00f5ff"/>
+    <stop offset=".78" stop-color="#58a6ff"/>
+    <stop offset=".9" stop-color="#bc8cff"/>
+    <stop offset="1" stop-color="#ff5f6d"/>
+    <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1000 0" dur="7s" repeatCount="indefinite"/>
+  </linearGradient>
+  <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#00f5ff"/>
+    <stop offset=".45" stop-color="#58a6ff"/>
+    <stop offset=".75" stop-color="#bc8cff"/>
+    <stop offset="1" stop-color="#ff2e97"/>
+  </linearGradient>
+  <pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse">
+    <rect width="4" height="1" fill="#00f5ff" fill-opacity="0.035"/>
+  </pattern>
+  <filter id="fxg" x="-20%" y="-40%" width="140%" height="180%">
+    <feGaussianBlur stdDeviation="3.2"/>
+  </filter>
+  <linearGradient id="fxshoot" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0.95"/>
+  </linearGradient>
+
+    <clipPath id="fxcard"><rect x="1" y="1" width="998" height="238" rx="12"/></clipPath>
+    <clipPath id="hc">
+      <rect x="276.8" y="52" width="446.4" height="34">
+        <animate attributeName="width" values="0;446.4;446.4;0" keyTimes="0;0.42;0.90;1" dur="7s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+    <linearGradient id="w1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#58a6ff"/><stop offset=".5" stop-color="#bc8cff"/><stop offset="1" stop-color="#ff7bb0"/></linearGradient>
+    <linearGradient id="w2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00f5ff"/><stop offset=".5" stop-color="#7ee787"/><stop offset="1" stop-color="#ffc371"/></linearGradient>
+    <linearGradient id="w3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7bb0"/><stop offset=".5" stop-color="#ffc371"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  </defs>
+  <rect x=".8" y=".8" width="998.4" height="238.4" rx="12" fill="#0d1117" stroke="url(#bd)" stroke-width="1.5"/>
+  <g clip-path="url(#fxcard)">
+<g transform="translate(113,113)"><path d="M0,-5.0 L1.4,-1.4 L5.0,0 L1.4,1.4 L0,5.0 L-1.4,1.4 L-5.0,0 L-1.4,-1.4 Z" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".12;.95;.12" dur="4.1s" begin="2.0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values=".55;1.15;.55" dur="4.1s" begin="2.0s" repeatCount="indefinite"/></path></g>
+<circle cx="121" cy="95" r="1.1" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="2.3s" begin="3.7s" repeatCount="indefinite"/></circle>
+<circle cx="927" cy="177" r="2.0" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="3.6s" begin="1.8s" repeatCount="indefinite"/></circle>
+<circle cx="31" cy="55" r="2.0" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="3.6s" begin="3.8s" repeatCount="indefinite"/></circle>
+<g transform="translate(212,58)"><path d="M0,-3.5 L0.98,-0.98 L3.5,0 L0.98,0.98 L0,3.5 L-0.98,0.98 L-3.5,0 L-0.98,-0.98 Z" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".12;.95;.12" dur="2.3s" begin="1.9s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values=".55;1.15;.55" dur="2.3s" begin="1.9s" repeatCount="indefinite"/></path></g>
+<circle cx="442" cy="200" r="1.5" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="2.6s" begin="0.2s" repeatCount="indefinite"/></circle>
+<circle cx="859" cy="149" r="1.5" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="3.4s" begin="0.3s" repeatCount="indefinite"/></circle>
+<circle cx="120" cy="118" r="2.0" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="4.4s" begin="2.9s" repeatCount="indefinite"/></circle>
+<g transform="translate(190,150)"><path d="M0,-4.5 L1.26,-1.26 L4.5,0 L1.26,1.26 L0,4.5 L-1.26,1.26 L-4.5,0 L-1.26,-1.26 Z" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".12;.95;.12" dur="4.1s" begin="1.5s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values=".55;1.15;.55" dur="4.1s" begin="1.5s" repeatCount="indefinite"/></path></g>
+<circle cx="243" cy="222" r="2.0" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="3.7s" begin="0.1s" repeatCount="indefinite"/></circle>
+<circle cx="352" cy="99" r="1.1" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="3.6s" begin="1.0s" repeatCount="indefinite"/></circle>
+<circle cx="452" cy="216" r="1.5" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="2.5s" begin="0.9s" repeatCount="indefinite"/></circle>
+<g transform="translate(283,139)"><path d="M0,-3.6 L1.01,-1.01 L3.6,0 L1.01,1.01 L0,3.6 L-1.01,1.01 L-3.6,0 L-1.01,-1.01 Z" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".12;.95;.12" dur="2.7s" begin="2.0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values=".55;1.15;.55" dur="2.7s" begin="2.0s" repeatCount="indefinite"/></path></g>
+<circle cx="99" cy="127" r="1.5" fill="#ffffff" opacity=".2"><animate attributeName="opacity" values=".1;.9;.1" dur="4.4s" begin="1.8s" repeatCount="indefinite"/></circle>
+<g transform="translate(236,21) rotate(22)"><rect x="-46" y="-1" width="46" height="2" rx="1" fill="url(#fxshoot)" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.02;0.09;1" dur="10.8s" begin="5.8s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;170 0;170 0" keyTimes="0;0.09;1" dur="10.8s" begin="5.8s" repeatCount="indefinite"/></rect></g>
+<g transform="translate(163,92) rotate(22)"><rect x="-46" y="-1" width="46" height="2" rx="1" fill="url(#fxshoot)" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.02;0.09;1" dur="11.4s" begin="3.8s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;170 0;170 0" keyTimes="0;0.09;1" dur="11.4s" begin="3.8s" repeatCount="indefinite"/></rect></g>
+</g>
+
+  <g clip-path="url(#fxcard)">
+    <path d="M0 168 Q 125 146 250 168 T 500 168 T 750 168 T 1000 168 T 1250 168 T 1500 168 V 240 H 0 Z" fill="url(#w3)" fill-opacity="0.28">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-500 0" dur="9s" repeatCount="indefinite"/>
+    </path>
+    <path d="M0 180 Q 105 154 210 180 T 420 180 T 630 180 T 840 180 T 1050 180 T 1260 180 T 1470 180 V 240 H 0 Z" fill="url(#w2)" fill-opacity="0.40">
+      <animateTransform attributeName="transform" type="translate" from="-420 0" to="0 0" dur="7s" repeatCount="indefinite"/>
+    </path>
+    <path d="M0 192 Q 140 162 280 192 T 560 192 T 840 192 T 1120 192 T 1400 192 T 1680 192 V 240 H 0 Z" fill="url(#w1)" fill-opacity="0.54">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-560 0" dur="11s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <text x="276.8" y="76" font-size="24" font-weight="bold" fill="url(#rb)" textLength="446.4" lengthAdjust="spacing" clip-path="url(#hc)">Thanks&#160;for&#160;visiting&#160;my&#160;profile!</text>
+  <rect x="727.2" y="55" width="3" height="24" fill="#7ee787">
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+  </rect>
+  <text x="500" y="114" text-anchor="middle" fill="#c9d1d9" font-size="15.5">Always learning, always building.  •  KARTHIK-006-LGTM</text>
+</svg>

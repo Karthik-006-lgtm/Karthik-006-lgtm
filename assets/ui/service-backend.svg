@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="152" viewBox="0 0 450 152" role="img" aria-label="Backend &amp; Databases">
+  <title>Backend &amp; Databases</title>
+  <style>
+  svg { animation: fxin .7s ease-out both; }
+  @keyframes fxin { from { opacity: 0; } to { opacity: 1; } }
+  text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; white-space: pre; }
+  .fi { animation: fi 14s infinite both; }
+  @keyframes fi { 0% { opacity: 0; } 5% { opacity: 1; } 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  .pulse { animation: fxbreath 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes fxbreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(.965); } }
+</style>
+  <defs>
+    <filter id="fxg" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter>
+  </defs>
+  <g class="pulse" style="animation-delay:-1.2s">
+    <g transform="translate(5,5)">
+      <rect x="1" y="1" width="438" height="140" rx="14" fill="none" stroke="#7ee787" stroke-width="3" filter="url(#fxg)" opacity=".16">
+        <animate attributeName="opacity" values=".12;.5;.12" dur="4s" begin="0.8s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="1" y="1" width="438" height="140" rx="14" fill="#161b22" stroke="#7ee787" stroke-opacity=".62"/>
+      <rect x="22" y="20" width="40" height="36" rx="8" fill="#7ee787" fill-opacity="0.14" stroke="#7ee787" stroke-opacity="0.8"/>
+      <text x="42" y="43" text-anchor="middle" fill="#7ee787" font-size="14" font-weight="800">DB</text>
+      <text x="76" y="44" fill="#7ee787" font-size="17.5" font-weight="bold">Backend &amp; Databases</text>
+      <text x="22" y="88" fill="#c9d1d9" font-size="13">Java Spring Boot 3.2/3.5, FastAPI, Spring Security,</text>
+      <text x="22" y="109" fill="#c9d1d9" font-size="13">PostgreSQL, MySQL 8, MongoDB &amp; Alembic migrations.</text>
+    </g>
+  </g>
+</svg>
