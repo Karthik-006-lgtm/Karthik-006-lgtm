@@ -203,8 +203,19 @@ def generate_ascii_matrix(cropped: Image.Image, cols: int, rows: int) -> list[st
                     density = min(1.0, raw_lum * 0.95)
                 else:
                     density = min(0.58, 0.16 + raw_lum * 0.85 + edge * 0.42)
-                idx = max(1, min(ramp_len - 1, int(density * (ramp_len - 1))))
-                row_chars.append(ASCII_RAMP[idx])
+
+                # Soft organic vignette fade along bottom & outer shoulders so the portrait blends naturally
+                # into the dark background (eliminating the harsh passport-photo square cut!)
+                bottom_fade = 1.0 if ny < 0.78 else max(0.0, 1.0 - ((ny - 0.78) / 0.22) ** 1.35)
+                side_dist = abs(nx - 0.50) * 2.0  # 0 at center, 1 at left/right edge
+                side_fade = 1.0 if (ny < 0.62 or side_dist < 0.62) else max(0.0, 1.0 - ((side_dist - 0.62) / 0.38) ** 1.4)
+                fade = bottom_fade * side_fade
+                density *= fade
+                if density < 0.08:
+                    row_chars.append(" ")
+                else:
+                    idx = max(1, min(ramp_len - 1, int(density * (ramp_len - 1))))
+                    row_chars.append(ASCII_RAMP[idx])
         lines.append("".join(row_chars))
 
     return lines

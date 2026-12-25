@@ -84,5 +84,5 @@
   <rect x="727.2" y="55" width="3" height="24" fill="#7ee787">
     <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
   </rect>
-  <text x="500" y="114" text-anchor="middle" fill="#c9d1d9" font-size="15.5">Always learning, always building.  •  KARTHIK-006-LGTM</text>
+  <text x="500" y="114" text-anchor="middle" fill="#c9d1d9" font-size="15.5">Always learning, always building.  •  KARTHIKEYAN V</text>
 </svg>

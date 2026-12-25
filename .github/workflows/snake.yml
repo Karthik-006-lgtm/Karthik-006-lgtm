@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - "scripts/generate_snake.py"
+      - ".github/workflows/snake.yml"
 
 permissions:
   contents: write
@@ -15,15 +18,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Generate github-contribution-grid-snake.svg
-        uses: Platane/snk/svg-only@v3
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          github_user_name: Karthik-006-lgtm
-          outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
+          python-version: "3.12"
+
+      - name: Generate clean animated Contribution Snake SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: Karthik-006-lgtm
+          SNAKE_OUT_DIR: dist
+        run: python scripts/generate_snake.py
 
       - name: Push snake SVGs to output branch
         uses: crazy-max/ghaction-github-pages@v4

@@ -141,14 +141,14 @@ def generate_hero_banner(hero_lines: list[str]) -> None:
     )
 
     name_ascii = [
-        " _  __    _    ____ _____ _   _ ___ _  __  __     __",
-        "| |/ /   / \\  |  _ \\_   _| | | |_ _| |/ /  \\ \\   / /",
-        "| ' /   / _ \\ | |_) || | | |_| || || ' /    \\ \\ / / ",
-        "| . \\  / ___ \\|  _ < | | |  _  || || . \\     \\ V /  ",
-        "|_|\\_\\/_/   \\_\\_| \\_\\|_| |_| |_|___|_|\\_\\     \\_/   ",
+        " _  __    _    ____ _____ _   _ ___ _  __ _______   __  _    _   _   __     __",
+        "| |/ /   / \\  |  _ \\_   _| | | |_ _| |/ /| ____\\ \\ / / / \\  | \\ | |  \\ \\   / /",
+        "| ' /   / _ \\ | |_) || | | |_| || || ' / |  _|  \\ V / / _ \\ |  \\| |   \\ \\ / / ",
+        "| . \\  / ___ \\|  _ < | | |  _  || || . \\ | |___  | | / ___ \\| |\\  |    \\ V /  ",
+        "|_|\\_\\/_/   \\_\\_| \\_\\|_| |_| |_|___|_|\\_\\|_____| |_|/_/   \\_\\_| \\_|     \\_/   ",
     ]
     name_texts = "\n".join(
-        f'<text x="150" y="{586 + i * 20}" font-size="18" font-weight="bold" fill="url(#rb)" xml:space="preserve">{escape(line).replace(" ", "&#160;")}</text>'
+        f'<text x="500" y="{586 + i * 20}" text-anchor="middle" font-size="14.5" font-weight="bold" fill="url(#rb)" xml:space="preserve">{escape(line).replace(" ", "&#160;")}</text>'
         for i, line in enumerate(name_ascii)
     )
 
@@ -326,24 +326,8 @@ def generate_section_headings() -> None:
 
 
 def generate_about_card() -> None:
-    w, h = 1000, 232
-    lines = [
-        ("01 //", "#00f5ff", "Full-Stack Developer & B.Tech AI and Data Science student (Class of 2027, CGPA 8.26)."),
-        ("02 //", "#58a6ff", "I architect end-to-end systems bridging Java (Spring Boot 3.2/3.5), Python (FastAPI/Flask),"),
-        ("03 //", "#bc8cff", "and React/TypeScript frontends with PostgreSQL, MySQL 8, MongoDB & AWS Cloud."),
-        ("04 //", "#ff7bb0", "Built 6-tool Model Context Protocol (MCP) runtimes, Gemini AI apps & scikit-learn models."),
-        ("05 //", "#7ee787", "Recognized as 1st Place Hackathon Winner with 1 published research paper & 92/92 pytest CI."),
-    ]
-    rows_svg = []
-    for i, (num, col, txt) in enumerate(lines):
-        y = 54 + i * 34
-        rows_svg.append(
-            f'<g class="fi" style="animation-delay:{0.15 + i * 0.15:.2f}s">'
-            f'<text x="34" y="{y}" fill="{col}" font-size="14.5" font-weight="bold">{num}</text>'
-            f'<text x="96" y="{y}" fill="#e6edf3" font-size="14.5">{escape(txt)}</text>'
-            f"</g>"
-        )
-
+    """Centered colorful prose About Me card matching lamiakajal's exact style (no numbered bullet points!)."""
+    w, h = 1000, 316
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="About Karthikeyan V">
   <title>About Karthikeyan V</title>
   <style>{SHARED_STYLE}</style>
@@ -352,10 +336,35 @@ def generate_about_card() -> None:
     <clipPath id="fxcard"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12"/></clipPath>
   </defs>
   <rect x=".8" y=".8" width="{w-1.6}" height="{h-1.6}" rx="12" fill="#0d1117" stroke="url(#bd)" stroke-width="1.5"/>
-  <rect x=".8" y=".8" width="{w-1.6}" height="{h-1.6}" rx="12" fill="url(#crt)"/>
-  {starfield_group(w, h, seed=202, count=10)}
-  {chr(10).join(rows_svg)}
-  <text x="34" y="210" fill="#8b9cc0" font-size="12.5">&gt; STATUS: Open to Full-Stack / Backend / AI Engineering Internships &amp; SDE Roles</text>
+  {starfield_group(w, h, seed=202, count=14)}
+
+  <text x="500" y="58" text-anchor="middle" font-size="19" font-weight="bold">
+    <tspan fill="#e6edf3">Hi, I&#x27;m </tspan><tspan fill="#bc8cff">Karthikeyan V</tspan><tspan fill="#e6edf3"> - a </tspan><tspan fill="#ff2e97">Full-Stack Developer</tspan><tspan fill="#e6edf3">.</tspan>
+  </text>
+
+  <text x="500" y="98" text-anchor="middle" font-size="18" font-weight="bold" fill="#e6edf3">
+    I build intelligent, scalable web applications,
+  </text>
+
+  <text x="500" y="138" text-anchor="middle" font-size="18" font-weight="bold">
+    <tspan fill="#e6edf3">from clean </tspan><tspan fill="#7ee787">front-end</tspan><tspan fill="#e6edf3"> interfaces to secure </tspan><tspan fill="#7ee787">back-end</tspan><tspan fill="#e6edf3"> &amp; </tspan><tspan fill="#00f5ff">AI</tspan><tspan fill="#e6edf3"> APIs.</tspan>
+  </text>
+
+  <text x="500" y="178" text-anchor="middle" font-size="18" font-weight="bold">
+    <tspan fill="#e6edf3">Daily stack: </tspan><tspan fill="#ff7b54">Java</tspan><tspan fill="#e6edf3">, </tspan><tspan fill="#7ee787">Spring Boot</tspan><tspan fill="#e6edf3">, </tspan><tspan fill="#58a6ff">Python</tspan><tspan fill="#e6edf3">, </tspan><tspan fill="#00f5ff">FastAPI</tspan><tspan fill="#e6edf3">,</tspan>
+  </text>
+
+  <text x="500" y="218" text-anchor="middle" font-size="18" font-weight="bold">
+    <tspan fill="#bc8cff">React</tspan><tspan fill="#e6edf3">, </tspan><tspan fill="#58a6ff">TypeScript</tspan><tspan fill="#e6edf3"> &amp; </tspan><tspan fill="#ffc371">PostgreSQL</tspan><tspan fill="#e6edf3">, with </tspan><tspan fill="#ff7bb0">AWS &amp; Docker</tspan><tspan fill="#e6edf3"> for cloud.</tspan>
+  </text>
+
+  <text x="500" y="254" text-anchor="middle" font-size="17" font-weight="bold" fill="#e6edf3">
+    B.Tech AI &amp; Data Science (2027) · Turning ideas into real products.
+  </text>
+
+  <text x="500" y="290" text-anchor="middle" font-size="18" font-weight="bold" fill="#7ee787">
+    Let&#x27;s build something great together.
+  </text>
 </svg>
 """
     (UI_DIR / "about-card.svg").write_text(svg.strip() + "\n", encoding="utf-8")
@@ -632,7 +641,7 @@ def generate_footer_waves() -> None:
   <rect x="{tx + tw + 4:.1f}" y="55" width="3" height="24" fill="#7ee787">
     <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
   </rect>
-  <text x="500" y="114" text-anchor="middle" fill="#c9d1d9" font-size="15.5">Always learning, always building.  •  KARTHIK-006-LGTM</text>
+  <text x="500" y="114" text-anchor="middle" fill="#c9d1d9" font-size="15.5">Always learning, always building.  •  KARTHIKEYAN V</text>
 </svg>
 """
     (UI_DIR / "footer-waves.svg").write_text(svg.strip() + "\n", encoding="utf-8")

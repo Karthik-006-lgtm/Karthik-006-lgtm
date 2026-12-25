@@ -27,11 +27,7 @@
 <a href="https://github.com/features/actions"><img src="assets/ui/skill-git-actions.svg" alt="GitHub Actions" width="24%" /></a>
 </p>
 
-<a href="assets/portrait/karthik-original.jpg" title="Click to view HD Original Portrait">
-  <img src="assets/ui/portrait-ascii.svg" alt="Karthikeyan V — Animated Rainbow-Neon ASCII Portrait" width="100%" />
-</a>
-
-<sub><a href="assets/portrait/karthik-original.jpg">View HD Original Photograph</a> · <a href="assets/portrait/karthik-pixel-crt.png">View High-Res Pixel-CRT PNG</a> · <a href="https://karthik-006-lgtm.github.io/Karthik-006-lgtm/">Open Interactive Pixel-Neon Site</a></sub>
+<img src="assets/ui/portrait-ascii.svg" alt="Karthikeyan V — Animated Rainbow-Neon ASCII Portrait" width="100%" />
 
 <img src="assets/ui/heading-featured.svg" alt="Featured Projects" width="100%" />
 
