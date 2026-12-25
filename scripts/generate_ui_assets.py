@@ -226,14 +226,6 @@ def generate_hero_banner(hero_lines: list[str]) -> None:
     <text fill="#e6edf3" x="676" y="448" font-size="16">1st Hackathon • 1 Paper</text>
   </g>
 
-  <!-- Color swatches -->
-  <rect x="556" y="476" width="32" height="14" rx="3" fill="#00f5ff"/>
-  <rect x="596" y="476" width="32" height="14" rx="3" fill="#58a6ff"/>
-  <rect x="636" y="476" width="32" height="14" rx="3" fill="#bc8cff"/>
-  <rect x="676" y="476" width="32" height="14" rx="3" fill="#ff5f6d"/>
-  <rect x="716" y="476" width="32" height="14" rx="3" fill="#ffc371"/>
-  <rect x="756" y="476" width="32" height="14" rx="3" fill="#7ee787"/>
-
   <!-- Bottom Divider + ASCII Wordmark + Typewriter Subtitle -->
   <line x1="28" y1="548" x2="972" y2="548" stroke="url(#rb)" stroke-width="1.5" stroke-dasharray="4 6"/>
   {name_texts}
