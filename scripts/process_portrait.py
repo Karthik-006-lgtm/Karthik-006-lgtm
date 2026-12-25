@@ -142,8 +142,8 @@ def generate_ascii_matrix(cropped: Image.Image, cols: int, rows: int) -> list[st
     - Dark facial features (eyes, pupils, eyebrows, glasses frames, nostrils, moustache, mouth) -> crisp dark cutouts ( .:)
     - Dark hair & suit -> subtle textured silhouette (:-=) with bright glowing edge contours so the face is the unmistakable HD centerpiece!
     """
-    sharp = cropped.filter(ImageFilter.UnsharpMask(radius=2.2, percent=200, threshold=2))
-    enhanced = ImageEnhance.Contrast(sharp).enhance(1.22)
+    sharp = cropped.filter(ImageFilter.UnsharpMask(radius=2.6, percent=250, threshold=1))
+    enhanced = ImageEnhance.Contrast(sharp).enhance(1.26)
 
     rgb_grid = enhanced.resize((cols, rows), Image.Resampling.BILINEAR).convert("RGB")
     gray_hi = enhanced.convert("L")
@@ -189,11 +189,12 @@ def generate_ascii_matrix(cropped: Image.Image, cols: int, rows: int) -> list[st
             if face_w > 0.35:
                 # POSITIVE LUMINANCE on face: bright skin = dense @%#*+, dark eyes/glasses/moustache/eyebrows = crisp dark cutouts!
                 fn = max(0.0, min(1.0, (raw_lum - f_lo) / f_span))
-                # Gentle contrast curve so eyes/glasses/moustache stay sharply dark while skin glows clearly
-                pos = fn ** 1.12
-                density = pos * 0.96
+                # Crisp photographic curve + subtle dark-feature edge deepening so eyes, glasses, nose & moustache are ultra-clear
+                pos = fn ** 1.24
+                if fn < 0.42:
+                    pos = max(0.0, pos - edge * 0.22)
+                density = pos * 0.98
                 idx = max(0, min(ramp_len - 1, int(density * (ramp_len - 1))))
-                # Keep very dark eyes/glasses/moustache truly dark (' ' or '.') for instant photographic recognition!
                 row_chars.append(ASCII_RAMP[idx])
             else:
                 # Hair, white shirt collar, red tie, and black suit:
