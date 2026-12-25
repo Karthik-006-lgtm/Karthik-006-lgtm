@@ -1,0 +1,49 @@
+name: Update Profile Data & Cards
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile-data
+  cancel-in-progress: true
+
+jobs:
+  sync-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch live GitHub profile and repository data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: Karthik-006-lgtm
+        run: python scripts/fetch_github_data.py
+
+      - name: Regenerate dynamic project cards and stats dashboard
+        run: python scripts/generate_dynamic_cards.py
+
+      - name: Validate generated assets and README
+        run: python scripts/validate_profile.py
+
+      - name: Commit and push if changes detected
+        run: |
+          if [ -z "$(git status --porcelain data/ assets/projects/ assets/stats/ README.md)" ]; then
+            echo "No profile data or card changes detected. Skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/projects.json data/profile-stats.json assets/projects/ assets/stats/ README.md
+          git commit -m "chore(data): refresh live GitHub projects and telemetry [skip ci]"
+          git push

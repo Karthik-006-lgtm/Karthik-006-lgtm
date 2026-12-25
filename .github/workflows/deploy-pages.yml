@@ -1,0 +1,52 @@
+name: Deploy Interactive Profile Site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "data/**"
+      - "assets/portrait/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Assemble static Pages bundle
+        run: |
+          mkdir -p _site/assets/portrait _site/data
+          cp -r site/* _site/
+          cp assets/portrait/karthik-pixel-crt.png assets/portrait/karthik-original.jpg _site/assets/portrait/
+          cp data/projects.json data/profile-stats.json _site/data/
+          sed -i 's|\.\./assets/|./assets/|g' _site/index.html
+          touch _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

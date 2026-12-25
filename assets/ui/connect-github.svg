@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="316" height="68" viewBox="0 0 316 68" role="img" aria-label="GitHub: @Karthik-006-lgtm">
+  <title>GitHub: @Karthik-006-lgtm</title>
+  <defs>
+    <pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#00f5ff" fill-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+  </style>
+  <rect x="1.5" y="1.5" width="313" height="65" rx="8" fill="#0b1021" stroke="#00f5ff" stroke-opacity="0.65" stroke-width="1.4"/>
+  <rect x="1.5" y="1.5" width="313" height="65" rx="8" fill="url(#crt)"/>
+  <rect x="14" y="15" width="42" height="38" rx="6" fill="#00f5ff" fill-opacity="0.14" stroke="#00f5ff" stroke-opacity="0.75" stroke-width="1.2"/>
+  <text x="35" y="39" text-anchor="middle" fill="#00f5ff" font-size="13" font-weight="800">GH</text>
+  <text x="68" y="31" fill="#e6edf3" font-size="14.5" font-weight="700">GitHub</text>
+  <text x="68" y="49" fill="#00f5ff" font-size="11.5">@Karthik-006-lgtm</text>
+  <text x="296" y="39" text-anchor="end" fill="#00f5ff" font-size="14" font-weight="700">&gt;</text>
+</svg>

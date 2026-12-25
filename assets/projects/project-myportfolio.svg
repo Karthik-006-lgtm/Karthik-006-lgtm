@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="224" viewBox="0 0 460 224" role="img" aria-label="Personal Portfolio 2026 (myportfolio)">
+  <title>Personal Portfolio 2026 — myportfolio</title>
+  <defs>
+    <pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#c084fc" fill-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+  </style>
+
+  <rect x="1.5" y="1.5" width="457" height="221" rx="10" fill="#0b1021" stroke="#c084fc" stroke-opacity="0.7" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="457" height="221" rx="10" fill="url(#crt)"/>
+
+  <!-- Pixel corner notches -->
+  <path d="M 8 18 L 8 8 L 18 8" fill="none" stroke="#c084fc" stroke-width="2.2"/>
+  <path d="M 442 216 L 452 216 L 452 206" fill="none" stroke="#c084fc" stroke-width="2.2"/>
+
+  <!-- Category & Title -->
+  <text x="22" y="30" fill="#c084fc" font-size="10.5" font-weight="700" letter-spacing="1.2">FRONTEND SHOWCASE</text>
+  <text x="438" y="30" text-anchor="end" fill="#64748b" font-size="10.5">myportfolio</text>
+  <text x="22" y="56" fill="#e6edf3" font-size="19" font-weight="800">Personal Portfolio 2026</text>
+  <line x1="22" y1="67" x2="438" y2="67" stroke="#1e2d52" stroke-width="1"/>
+
+  <!-- Summary -->
+  <text x="22" y="88" fill="#c9d5ea" font-size="12.5">Interactive personal portfolio on GitHub Pages</text>
+  <text x="22" y="108" fill="#c9d5ea" font-size="12.5">featuring responsive CSS3 glassmorphism, project</text>
+  <text x="22" y="128" fill="#c9d5ea" font-size="12.5">showcase, resume download &amp; Web3Forms contact.</text>
+
+  <!-- Tech Tags -->
+  <rect x="22" y="148" width="62" height="22" rx="4" fill="#c084fc" fill-opacity="0.12" stroke="#c084fc" stroke-opacity="0.55"/>
+  <text x="53.0" y="163" text-anchor="middle" fill="#c084fc" font-size="11" font-weight="700">HTML5</text>
+  <rect x="92" y="148" width="62" height="22" rx="4" fill="#c084fc" fill-opacity="0.12" stroke="#c084fc" stroke-opacity="0.55"/>
+  <text x="123.0" y="163" text-anchor="middle" fill="#c084fc" font-size="11" font-weight="700">CSS3</text>
+  <rect x="162" y="148" width="100" height="22" rx="4" fill="#c084fc" fill-opacity="0.12" stroke="#c084fc" stroke-opacity="0.55"/>
+  <text x="212.0" y="163" text-anchor="middle" fill="#c084fc" font-size="11" font-weight="700">JavaScript</text>
+  <rect x="270" y="148" width="116" height="22" rx="4" fill="#c084fc" fill-opacity="0.12" stroke="#c084fc" stroke-opacity="0.55"/>
+  <text x="328.0" y="163" text-anchor="middle" fill="#c084fc" font-size="11" font-weight="700">GitHub Pages</text>
+
+  <!-- Footer meta -->
+  <line x1="22" y1="184" x2="438" y2="184" stroke="#1e2d52" stroke-width="1"/>
+  <circle cx="28" cy="202" r="4.5" fill="#a855f7"/>
+  <text x="40" y="206" fill="#cbd5e1" font-size="11.5" font-weight="600">CSS</text>
+  <text x="150" y="206" fill="#64748b" font-size="11">Updated 2026-09-06</text>
+  <text x="438" y="206" text-anchor="end" fill="#c084fc" font-size="11.5" font-weight="700">LIVE DEMO -></text>
+</svg>

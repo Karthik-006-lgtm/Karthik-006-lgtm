@@ -1,0 +1,182 @@
+{
+  "username": "Karthik-006-lgtm",
+  "generated_at": "2026-12-25T11:15:00Z",
+  "count": 6,
+  "projects": [
+    {
+      "repo_name": "Wipro-CPP-Project",
+      "title": "CareerNova AI",
+      "category": "Full-Stack \u2022 Cloud",
+      "accent": "#00f5ff",
+      "priority": 1,
+      "summary": "Enterprise career intelligence & interview prep platform with FastAPI, React 19/TS, PostgreSQL on AWS RDS, EC2 deployment, and 92/92 pytest CI.",
+      "tags": [
+        "FastAPI",
+        "React 19",
+        "PostgreSQL",
+        "AWS EC2"
+      ],
+      "primary_language": "TypeScript",
+      "languages": {
+        "TypeScript": 502340,
+        "Python": 432003,
+        "CSS": 26999,
+        "HTML": 802,
+        "Mako": 635
+      },
+      "stars": 0,
+      "forks": 0,
+      "repo_url": "https://github.com/Karthik-006-lgtm/Wipro-CPP-Project",
+      "live_url": "https://karthik-006-lgtm.github.io/Wipro-CPP-Project/",
+      "default_branch": "main",
+      "created_at": "2026-10-13T14:22:15Z",
+      "pushed_at": "2026-10-14T08:50:42Z"
+    },
+    {
+      "repo_name": "interviewMCP",
+      "title": "Interview Prep MCP",
+      "category": "AI / MCP \u2022 Polyglot",
+      "accent": "#a855f7",
+      "priority": 2,
+      "summary": "Multi-service AI interview platform (Spring Boot 3.5/Java 24, FastAPI, React/TS, Docker) with 6 runnable Model Context Protocol (MCP) tools.",
+      "tags": [
+        "Java 24",
+        "Spring Boot",
+        "FastAPI",
+        "MCP"
+      ],
+      "primary_language": "Java",
+      "languages": {
+        "Java": 295434,
+        "TypeScript": 203200,
+        "Python": 84045,
+        "CSS": 10011,
+        "Dockerfile": 1059,
+        "JavaScript": 848,
+        "HTML": 345
+      },
+      "stars": 0,
+      "forks": 0,
+      "repo_url": "https://github.com/Karthik-006-lgtm/interviewMCP",
+      "live_url": "https://interview-mcp.vercel.app",
+      "default_branch": "main",
+      "created_at": "2026-04-28T12:01:35Z",
+      "pushed_at": "2026-06-27T14:31:02Z"
+    },
+    {
+      "repo_name": "pharmacy-management-system",
+      "title": "Pharmacy Management",
+      "category": "Enterprise Java",
+      "accent": "#ff2e97",
+      "priority": 3,
+      "summary": "Multi-role healthcare & pharmacy e-commerce system built with Spring Boot 3.2, Spring Security 6, MySQL 8, Razorpay payments & Leaflet maps.",
+      "tags": [
+        "Java 17",
+        "Spring Boot",
+        "MySQL 8",
+        "Razorpay"
+      ],
+      "primary_language": "Java",
+      "languages": {
+        "Java": 324368,
+        "HTML": 292158,
+        "JavaScript": 6146,
+        "CSS": 4652
+      },
+      "stars": 0,
+      "forks": 0,
+      "repo_url": "https://github.com/Karthik-006-lgtm/pharmacy-management-system",
+      "live_url": "",
+      "default_branch": "main",
+      "created_at": "2026-07-29T00:17:58Z",
+      "pushed_at": "2026-08-03T16:34:49Z"
+    },
+    {
+      "repo_name": "personalized-medtwin-website",
+      "title": "MedTwin AI Health",
+      "category": "Full-Stack \u2022 ML",
+      "accent": "#3b82f6",
+      "priority": 4,
+      "summary": "Digital Medical Twin platform combining MERN (React, Express, MongoDB), Flask/scikit-learn risk prediction, Gemini AI, OCR vault & Streamlit.",
+      "tags": [
+        "React",
+        "Express",
+        "MongoDB",
+        "scikit-learn"
+      ],
+      "primary_language": "JavaScript",
+      "languages": {
+        "JavaScript": 186540,
+        "Python": 73813,
+        "Batchfile": 4251,
+        "Mermaid": 3007,
+        "HTML": 1763,
+        "Shell": 1344,
+        "CSS": 962
+      },
+      "stars": 0,
+      "forks": 0,
+      "repo_url": "https://github.com/Karthik-006-lgtm/personalized-medtwin-website",
+      "live_url": "",
+      "default_branch": "main",
+      "created_at": "2026-01-19T00:26:35Z",
+      "pushed_at": "2026-01-25T14:55:27Z"
+    },
+    {
+      "repo_name": "MINIPROJECT",
+      "title": "AI Fitness & Nutrition",
+      "category": "AI / ML \u2022 AWS",
+      "accent": "#22d3ee",
+      "priority": 5,
+      "summary": "Flask + Google Gemini AI fitness planner with a trained scikit-learn calorie predictor, Docker containerization, and AWS DynamoDB/S3/ECS scripts.",
+      "tags": [
+        "Python",
+        "Flask",
+        "Gemini AI",
+        "AWS"
+      ],
+      "primary_language": "Python",
+      "languages": {
+        "Python": 48855,
+        "JavaScript": 10186,
+        "HTML": 5252,
+        "CSS": 3533,
+        "Dockerfile": 511
+      },
+      "stars": 0,
+      "forks": 0,
+      "repo_url": "https://github.com/Karthik-006-lgtm/MINIPROJECT",
+      "live_url": "",
+      "default_branch": "master",
+      "created_at": "2026-10-28T12:05:24Z",
+      "pushed_at": "2026-10-29T14:35:01Z"
+    },
+    {
+      "repo_name": "myportfolio",
+      "title": "Personal Portfolio 2026",
+      "category": "Frontend Showcase",
+      "accent": "#c084fc",
+      "priority": 6,
+      "summary": "Interactive personal portfolio on GitHub Pages featuring responsive CSS3 glassmorphism, project showcase, resume download & Web3Forms contact.",
+      "tags": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "GitHub Pages"
+      ],
+      "primary_language": "CSS",
+      "languages": {
+        "CSS": 38660,
+        "HTML": 38187,
+        "JavaScript": 8384
+      },
+      "stars": 0,
+      "forks": 0,
+      "repo_url": "https://github.com/Karthik-006-lgtm/myportfolio",
+      "live_url": "https://karthik-006-lgtm.github.io/myportfolio/",
+      "default_branch": "main",
+      "created_at": "2026-09-06T16:33:15Z",
+      "pushed_at": "2026-09-06T16:40:28Z"
+    }
+  ]
+}

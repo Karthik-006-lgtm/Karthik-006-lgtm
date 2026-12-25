@@ -1,0 +1,33 @@
+name: Validate Profile Assets & Content
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run profile data, SVG, portrait, and README validation
+        run: python scripts/validate_profile.py
+
+      - name: Verify interactive companion site files
+        run: |
+          test -s site/index.html
+          test -s site/styles.css
+          test -s site/app.js
+          echo "Companion site assets verified."

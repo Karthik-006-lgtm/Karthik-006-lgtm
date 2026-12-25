@@ -1,0 +1,56 @@
+{
+  "Wipro-CPP-Project": {
+    "title": "CareerNova AI",
+    "category": "Full-Stack • Cloud",
+    "accent": "#00f5ff",
+    "priority": 1,
+    "summary": "Enterprise career intelligence & interview prep platform with FastAPI, React 19/TS, PostgreSQL on AWS RDS, EC2 deployment, and 92/92 pytest CI.",
+    "tags": ["FastAPI", "React 19", "PostgreSQL", "AWS EC2"],
+    "live_url": "https://karthik-006-lgtm.github.io/Wipro-CPP-Project/"
+  },
+  "interviewMCP": {
+    "title": "Interview Prep MCP",
+    "category": "AI / MCP • Polyglot",
+    "accent": "#a855f7",
+    "priority": 2,
+    "summary": "Multi-service AI interview platform (Spring Boot 3.5/Java 24, FastAPI, React/TS, Docker) with 6 runnable Model Context Protocol (MCP) tools.",
+    "tags": ["Java 24", "Spring Boot", "FastAPI", "MCP"],
+    "live_url": "https://interview-mcp.vercel.app"
+  },
+  "pharmacy-management-system": {
+    "title": "Pharmacy Management",
+    "category": "Enterprise Java",
+    "accent": "#ff2e97",
+    "priority": 3,
+    "summary": "Multi-role healthcare & pharmacy e-commerce system built with Spring Boot 3.2, Spring Security 6, MySQL 8, Razorpay payments & Leaflet maps.",
+    "tags": ["Java 17", "Spring Boot", "MySQL 8", "Razorpay"],
+    "live_url": ""
+  },
+  "personalized-medtwin-website": {
+    "title": "MedTwin AI Health",
+    "category": "Full-Stack • ML",
+    "accent": "#3b82f6",
+    "priority": 4,
+    "summary": "Digital Medical Twin platform combining MERN (React, Express, MongoDB), Flask/scikit-learn risk prediction, Gemini AI, OCR vault & Streamlit.",
+    "tags": ["React", "Express", "MongoDB", "scikit-learn"],
+    "live_url": ""
+  },
+  "MINIPROJECT": {
+    "title": "AI Fitness & Nutrition",
+    "category": "AI / ML • AWS",
+    "accent": "#22d3ee",
+    "priority": 5,
+    "summary": "Flask + Google Gemini AI fitness planner with a trained scikit-learn calorie predictor, Docker containerization, and AWS DynamoDB/S3/ECS scripts.",
+    "tags": ["Python", "Flask", "Gemini AI", "AWS"],
+    "live_url": ""
+  },
+  "myportfolio": {
+    "title": "Personal Portfolio 2026",
+    "category": "Frontend Showcase",
+    "accent": "#c084fc",
+    "priority": 6,
+    "summary": "Interactive personal portfolio on GitHub Pages featuring responsive CSS3 glassmorphism, project showcase, resume download & Web3Forms contact.",
+    "tags": ["HTML5", "CSS3", "JavaScript", "GitHub Pages"],
+    "live_url": "https://karthik-006-lgtm.github.io/myportfolio/"
+  }
+}

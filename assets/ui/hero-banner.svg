@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="370" viewBox="0 0 1000 370" role="img" aria-label="Karthikeyan V — Full-Stack Developer and B.Tech AI and Data Science">
+  <title>Karthikeyan V — Full-Stack Developer | B.Tech AI &amp; Data Science</title>
+  <defs>
+    
+<pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse">
+  <rect width="4" height="1" fill="#00f5ff" fill-opacity="0.04"/>
+</pattern>
+<linearGradient id="neonBorder" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0%" stop-color="#00f5ff"/>
+  <stop offset="35%" stop-color="#3b82f6"/>
+  <stop offset="70%" stop-color="#a855f7"/>
+  <stop offset="100%" stop-color="#ff2e97"/>
+</linearGradient>
+<linearGradient id="neonFlow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0" spreadMethod="repeat">
+  <stop offset="0%" stop-color="#00f5ff"/>
+  <stop offset="28%" stop-color="#3b82f6"/>
+  <stop offset="56%" stop-color="#a855f7"/>
+  <stop offset="82%" stop-color="#ff2e97"/>
+  <stop offset="100%" stop-color="#00f5ff"/>
+  <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1000 0" dur="8s" repeatCount="indefinite"/>
+</linearGradient>
+<filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+  <feGaussianBlur stdDeviation="2.6" result="blur"/>
+  <feMerge>
+    <feMergeNode in="blur"/>
+    <feMergeNode in="SourceGraphic"/>
+  </feMerge>
+</filter>
+
+    <clipPath id="typeClip">
+      <rect x="42" y="218" width="540" height="32">
+        <animate attributeName="width" values="0;540;540;0" keyTimes="0;0.38;0.90;1" dur="9s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <style>
+    text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+  </style>
+
+  <!-- Outer cyberpunk frame -->
+  <rect x="1" y="1" width="998" height="368" rx="12" fill="#070a14" stroke="url(#neonBorder)" stroke-width="1.8"/>
+  <rect x="1" y="1" width="998" height="368" rx="12" fill="url(#crt)"/>
+
+  <!-- Top window bar -->
+  <rect x="2" y="2" width="996" height="38" rx="10" fill="#0b1124"/>
+  <line x1="2" y1="40" x2="998" y2="40" stroke="#1e2d52" stroke-width="1"/>
+  <rect x="18" y="15" width="10" height="10" fill="#ff2e97"/>
+  <rect x="34" y="15" width="10" height="10" fill="#a855f7"/>
+  <rect x="50" y="15" width="10" height="10" fill="#00f5ff"/>
+  <text x="76" y="25" fill="#8b9cc0" font-size="12.5" font-weight="600">karthik@github: ~/Karthik-006-lgtm  [PIXEL-NEON OS v2.6]</text>
+  <rect x="854" y="12" width="124" height="18" rx="4" fill="#00f5ff" fill-opacity="0.12" stroke="#00f5ff" stroke-opacity="0.5"/>
+  <circle cx="868" cy="21" r="3.5" fill="#00f5ff">
+    <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="879" y="25" fill="#00f5ff" font-size="11" font-weight="700">SYS: ONLINE</text>
+
+  <!-- Pixel Grid Accents -->
+  
+  <path d="M 12 26 L 12 12 L 26 12" fill="none" stroke="#00f5ff" stroke-width="2.5" stroke-linecap="square"/>
+  <path d="M 974 12 L 988 12 L 988 26" fill="none" stroke="#ff2e97" stroke-width="2.5" stroke-linecap="square"/>
+  <path d="M 12 344 L 12 358 L 26 358" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-linecap="square"/>
+  <path d="M 974 358 L 988 358 L 988 344" fill="none" stroke="#00f5ff" stroke-width="2.5" stroke-linecap="square"/>
+
+
+  <!-- Left Column: ASCII Wordmark + Typing Subtitle + Stack Pills -->
+  <text x="42" y="68" fill="#00f5ff" font-size="12" font-weight="700" letter-spacing="2">&gt; INITIALIZING DEVELOPER PROFILE // KARTHIKEYAN V</text>
+    <text x="42" y="94" fill="url(#neonFlow)" font-size="14.5" font-weight="700" xml:space="preserve">██╗  ██╗ █████╗ ██████╗ ████████╗██╗  ██╗██╗██╗  ██╗</text>
+  <text x="42" y="114" fill="url(#neonFlow)" font-size="14.5" font-weight="700" xml:space="preserve">██║ ██╔╝██╔══██╗██╔══██╗╚══██╔══╝██║  ██║██║██║ ██╔╝</text>
+  <text x="42" y="134" fill="url(#neonFlow)" font-size="14.5" font-weight="700" xml:space="preserve">█████╔╝ ███████║██████╔╝   ██║   ███████║██║█████╔╝ </text>
+  <text x="42" y="154" fill="url(#neonFlow)" font-size="14.5" font-weight="700" xml:space="preserve">██╔═██╗ ██╔══██║██╔══██╗   ██║   ██╔══██║██║██╔═██╗ </text>
+  <text x="42" y="174" fill="url(#neonFlow)" font-size="14.5" font-weight="700" xml:space="preserve">██║  ██╗██║  ██║██║  ██║   ██║   ██║  ██║██║██║  ██╗</text>
+  <text x="42" y="194" fill="url(#neonFlow)" font-size="14.5" font-weight="700" xml:space="preserve">╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝╚═╝  ╚═╝</text>
+
+  <g clip-path="url(#typeClip)">
+    <text x="42" y="240" fill="#e6edf3" font-size="17" font-weight="700">Full-Stack Developer  //  B.Tech AI &amp; Data Science</text>
+  </g>
+  <rect x="582" y="223" width="9" height="20" fill="#00f5ff">
+    <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/>
+  </rect>
+
+  <text x="42" y="274" fill="#8b9cc0" font-size="13">Building production full-stack systems with Java/Spring Boot, Python/FastAPI,</text>
+  <text x="42" y="294" fill="#8b9cc0" font-size="13">React/TypeScript, AI/ML pipelines (Gemini, MCP, scikit-learn) &amp; AWS Cloud.</text>
+
+  <!-- Bottom Telemetry Chips -->
+  <rect x="42" y="314" width="154" height="26" rx="4" fill="#00f5ff" fill-opacity="0.10" stroke="#00f5ff" stroke-opacity="0.55"/>
+  <text x="54" y="331" fill="#00f5ff" font-size="11.5" font-weight="700">FULL-STACK SYSTEMS</text>
+
+  <rect x="206" y="314" width="142" height="26" rx="4" fill="#3b82f6" fill-opacity="0.12" stroke="#3b82f6" stroke-opacity="0.6"/>
+  <text x="219" y="331" fill="#60a5fa" font-size="11.5" font-weight="700">AI / ML &amp; MCP</text>
+
+  <rect x="358" y="314" width="156" height="26" rx="4" fill="#a855f7" fill-opacity="0.12" stroke="#a855f7" stroke-opacity="0.6"/>
+  <text x="370" y="331" fill="#c084fc" font-size="11.5" font-weight="700">SPRING BOOT &amp; API</text>
+
+  <rect x="524" y="314" width="134" height="26" rx="4" fill="#ff2e97" fill-opacity="0.12" stroke="#ff2e97" stroke-opacity="0.6"/>
+  <text x="537" y="331" fill="#f472b6" font-size="11.5" font-weight="700">AWS &amp; DOCKER</text>
+
+  <!-- Right Column: Terminal Neofetch Panel -->
+  <rect x="688" y="60" width="276" height="280" rx="8" fill="#0d1326" stroke="#1e2d52" stroke-width="1.2"/>
+  <line x1="688" y1="90" x2="964" y2="90" stroke="#1e2d52" stroke-width="1"/>
+  <text x="704" y="79" fill="#00f5ff" font-size="12" font-weight="700">$ neofetch --karthik</text>
+
+  <text x="704" y="116" fill="#00f5ff" font-size="12.5" font-weight="700">NAME</text>
+  <text x="784" y="116" fill="#e6edf3" font-size="12.5">Karthikeyan V</text>
+
+  <text x="704" y="142" fill="#3b82f6" font-size="12.5" font-weight="700">HANDLE</text>
+  <text x="784" y="142" fill="#e6edf3" font-size="12.5">@Karthik-006-lgtm</text>
+
+  <text x="704" y="168" fill="#a855f7" font-size="12.5" font-weight="700">DEGREE</text>
+  <text x="784" y="168" fill="#e6edf3" font-size="12.5">B.Tech AI &amp; DS</text>
+
+  <text x="704" y="194" fill="#ff2e97" font-size="12.5" font-weight="700">FOCUS</text>
+  <text x="784" y="194" fill="#e6edf3" font-size="12.5">Full-Stack + AI</text>
+
+  <text x="704" y="220" fill="#00f5ff" font-size="12.5" font-weight="700">STACK</text>
+  <text x="784" y="220" fill="#e6edf3" font-size="12.5">Java • Py • TS</text>
+
+  <text x="704" y="246" fill="#3b82f6" font-size="12.5" font-weight="700">CLOUD</text>
+  <text x="784" y="246" fill="#e6edf3" font-size="12.5">AWS • Docker • CI</text>
+
+  <text x="704" y="272" fill="#a855f7" font-size="12.5" font-weight="700">GRAD</text>
+  <text x="784" y="272" fill="#e6edf3" font-size="12.5">2027 (CGPA 8.26)</text>
+
+  <!-- Color swatches row -->
+  <rect x="704" y="298" width="26" height="14" rx="2" fill="#00f5ff"/>
+  <rect x="738" y="298" width="26" height="14" rx="2" fill="#3b82f6"/>
+  <rect x="772" y="298" width="26" height="14" rx="2" fill="#a855f7"/>
+  <rect x="806" y="298" width="26" height="14" rx="2" fill="#ff2e97"/>
+  <rect x="840" y="298" width="26" height="14" rx="2" fill="#22d3ee"/>
+  <rect x="874" y="298" width="26" height="14" rx="2" fill="#e6edf3"/>
+  <text x="704" y="328" fill="#64748b" font-size="10.5">STATUS: OPEN TO SWE / AI ROLES</text>
+</svg>

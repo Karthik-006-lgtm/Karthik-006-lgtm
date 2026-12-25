@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="224" viewBox="0 0 460 224" role="img" aria-label="Interview Prep MCP (interviewMCP)">
+  <title>Interview Prep MCP — interviewMCP</title>
+  <defs>
+    <pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#a855f7" fill-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+  </style>
+
+  <rect x="1.5" y="1.5" width="457" height="221" rx="10" fill="#0b1021" stroke="#a855f7" stroke-opacity="0.7" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="457" height="221" rx="10" fill="url(#crt)"/>
+
+  <!-- Pixel corner notches -->
+  <path d="M 8 18 L 8 8 L 18 8" fill="none" stroke="#a855f7" stroke-width="2.2"/>
+  <path d="M 442 216 L 452 216 L 452 206" fill="none" stroke="#a855f7" stroke-width="2.2"/>
+
+  <!-- Category & Title -->
+  <text x="22" y="30" fill="#a855f7" font-size="10.5" font-weight="700" letter-spacing="1.2">AI / MCP • POLYGLOT</text>
+  <text x="438" y="30" text-anchor="end" fill="#64748b" font-size="10.5">interviewMCP</text>
+  <text x="22" y="56" fill="#e6edf3" font-size="19" font-weight="800">Interview Prep MCP</text>
+  <line x1="22" y1="67" x2="438" y2="67" stroke="#1e2d52" stroke-width="1"/>
+
+  <!-- Summary -->
+  <text x="22" y="88" fill="#c9d5ea" font-size="12.5">Multi-service AI interview platform (Spring Boot</text>
+  <text x="22" y="108" fill="#c9d5ea" font-size="12.5">3.5/Java 24, FastAPI, React/TS, Docker) with 6</text>
+  <text x="22" y="128" fill="#c9d5ea" font-size="12.5">runnable Model Context Protocol (MCP) tools.</text>
+
+  <!-- Tech Tags -->
+  <rect x="22" y="148" width="76" height="22" rx="4" fill="#a855f7" fill-opacity="0.12" stroke="#a855f7" stroke-opacity="0.55"/>
+  <text x="60.0" y="163" text-anchor="middle" fill="#a855f7" font-size="11" font-weight="700">Java 24</text>
+  <rect x="106" y="148" width="108" height="22" rx="4" fill="#a855f7" fill-opacity="0.12" stroke="#a855f7" stroke-opacity="0.55"/>
+  <text x="160.0" y="163" text-anchor="middle" fill="#a855f7" font-size="11" font-weight="700">Spring Boot</text>
+  <rect x="222" y="148" width="76" height="22" rx="4" fill="#a855f7" fill-opacity="0.12" stroke="#a855f7" stroke-opacity="0.55"/>
+  <text x="260.0" y="163" text-anchor="middle" fill="#a855f7" font-size="11" font-weight="700">FastAPI</text>
+  <rect x="306" y="148" width="62" height="22" rx="4" fill="#a855f7" fill-opacity="0.12" stroke="#a855f7" stroke-opacity="0.55"/>
+  <text x="337.0" y="163" text-anchor="middle" fill="#a855f7" font-size="11" font-weight="700">MCP</text>
+
+  <!-- Footer meta -->
+  <line x1="22" y1="184" x2="438" y2="184" stroke="#1e2d52" stroke-width="1"/>
+  <circle cx="28" cy="202" r="4.5" fill="#ff7b54"/>
+  <text x="40" y="206" fill="#cbd5e1" font-size="11.5" font-weight="600">Java</text>
+  <text x="150" y="206" fill="#64748b" font-size="11">Updated 2026-06-27</text>
+  <text x="438" y="206" text-anchor="end" fill="#a855f7" font-size="11.5" font-weight="700">LIVE DEMO -></text>
+</svg>
