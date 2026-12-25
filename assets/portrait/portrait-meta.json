@@ -6,16 +6,16 @@
     960,
     960
   ],
-  "non_empty_glyphs": 3661,
+  "non_empty_glyphs": 5177,
   "color_distribution_pct": {
-    "cyan": 14.56,
-    "blue": 2.79,
-    "violet": 5.79,
-    "magenta": 41.27,
-    "emerald": 7.24,
-    "amber": 28.35
+    "cyan": 12.0,
+    "blue": 2.43,
+    "violet": 9.85,
+    "magenta": 42.09,
+    "emerald": 5.81,
+    "amber": 27.82
   },
-  "mean_rgb_diff_vs_original": 136.83,
+  "mean_rgb_diff_vs_original": 147.72,
   "original_size": [
     800,
     800

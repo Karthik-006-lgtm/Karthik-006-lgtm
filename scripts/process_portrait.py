@@ -85,21 +85,22 @@ def load_mono_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
 
 
 def crop_head_and_shoulders(img: Image.Image, out_size: int = 800) -> Image.Image:
-    """Frame Karthik's head, hair, glasses, moustache, and shoulders cleanly in a 1:1 square."""
+    """Frame Karthik's studio portrait cleanly in a 1:1 square preserving full head, glasses, suit & tie."""
     w, h = img.size
-    side = int(min(w, h) * 0.72)
-    cx = int(w * 0.43)
-    cy = int(h * 0.46)
-    left = max(0, min(w - side, cx - side // 2))
-    top = max(0, min(h - side, cy - side // 2))
-    return img.crop((left, top, left + side, top + side)).resize((out_size, out_size), Image.Resampling.LANCZOS)
+    # Studio portrait is centered; pad horizontally with pure white if needed to fit full shoulders + tie cleanly
+    side = min(w, h)
+    # Center horizontally, slightly biased toward top to keep full hair + tie knot + suit lapels
+    left = max(0, (w - side) // 2)
+    top = max(0, int((h - side) * 0.22))
+    cropped = img.crop((left, top, left + side, top + side))
+    return cropped.resize((out_size, out_size), Image.Resampling.LANCZOS)
 
 
 def build_foreground_mask(rgb_grid: Image.Image) -> list[list[bool]]:
     """
-    Border-connected flood-fill to cleanly remove outdoor sky/ocean/bright wall
-    while keeping Karthik's exact hair curls, ears, face, glasses, neck, and shirt.
-    Returns True for foreground (subject), False for background.
+    Border-connected flood-fill to cleanly remove the pure-white studio background
+    while keeping Karthik's hair, ears, face, glasses, white shirt collar (enclosed by suit/neck!),
+    red tie, and dark suit blazer 100% intact.
     """
     cols, rows = rgb_grid.size
     px = rgb_grid.load()
@@ -108,26 +109,14 @@ def build_foreground_mask(rgb_grid: Image.Image) -> list[list[bool]]:
 
     def looks_like_bg(x: int, y: int) -> bool:
         r, g, b = px[x, y]
-        lum = 0.299 * r + 0.587 * g + 0.114 * b
-        ny = y / float(rows - 1)
-        nx = x / float(cols - 1)
-        # Never mask dark hair/glasses/eyes or warm skin/shirt
-        if lum < 74:
-            return False
-        if (r > g + 10) and (r > b + 16):
-            return False
-        if ny > 0.76 and 0.12 < nx < 0.88:
-            return False
-        cool_sky = (b >= r - 6) and (g >= r - 10) and (lum > 76)
-        bright_wall = (lum > 182) and (abs(r - b) < 28)
-        top_pole = (ny < 0.19) and (lum > 68)
-        return cool_sky or bright_wall or top_pole
+        # Pure-white / near-white studio backdrop connected to image border
+        return r >= 228 and g >= 228 and b >= 228
 
     for x in range(cols):
         if looks_like_bg(x, 0):
             is_bg[0][x] = True
             q.append((x, 0))
-    for y in range(int(rows * 0.86)):
+    for y in range(rows):
         for x in (0, cols - 1):
             if not is_bg[y][x] and looks_like_bg(x, y):
                 is_bg[y][x] = True
