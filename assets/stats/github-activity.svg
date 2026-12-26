@@ -18,7 +18,7 @@
 
   <text x="36" y="38" fill="#00f5ff" font-size="13.5" font-weight="700" letter-spacing="1.2">&gt; LANGUAGE OUTPUT SHARE</text>
   <text x="530" y="38" fill="#bc8cff" font-size="13.5" font-weight="700" letter-spacing="1.2">&gt; ENGINEERING FOCUS ALLOCATION</text>
-  <text x="964" y="38" text-anchor="end" fill="#64748b" font-size="11">Synced 2026-12-25</text>
+  <text x="964" y="38" text-anchor="end" fill="#64748b" font-size="11">Synced 2026-12-26</text>
   <line x1="500" y1="54" x2="500" y2="236" stroke="#1e2d52" stroke-width="1" stroke-dasharray="4 4"/>
 
   <text x="36" y="76" fill="#e6edf3" font-size="13" font-weight="700">TypeScript</text>
